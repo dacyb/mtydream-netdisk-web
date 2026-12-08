@@ -46,6 +46,9 @@ body{min-height:100vh;background:radial-gradient(720px 430px at 12% -5%,rgba(110
 .btn{width:100%;height:50px;border:none;border-radius:13px;background:linear-gradient(135deg,#4f7cff,#6ec3ff);color:#fff;font-size:16px;font-weight:700;cursor:pointer;margin-top:16px;box-shadow:0 8px 20px rgba(79,124,255,.35);transition:.2s;letter-spacing:2px;position:relative;overflow:hidden}
 .btn:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(79,124,255,.45)}
 .btn:active{transform:translateY(0)}
+.btn.loading{background:linear-gradient(135deg,#2b4fc7,#3a78d8)!important;cursor:not-allowed;box-shadow:0 6px 16px rgba(43,79,199,.32);opacity:.95;letter-spacing:1px}
+.btn.loading::before{content:"";display:inline-block;width:14px;height:14px;margin-right:8px;vertical-align:-2px;border:2px solid rgba(255,255,255,.35);border-top-color:#fff;border-radius:50%;animation:btnSpin .8s linear infinite}
+@keyframes btnSpin{to{transform:rotate(360deg)}}
 .link{text-align:center;margin-top:20px;font-size:14px;color:var(--ink3)}
 .link a{color:var(--pri);text-decoration:none;font-weight:600}
 .link a:hover{text-decoration:underline}
@@ -144,6 +147,16 @@ footer a:hover{color:var(--pri)}
 <script src="captcha.js?v=20261207c"></script>
 <script>
 let mailOn = true;
+function setBtnLoading(btn, on, text){
+    if(!btn) return;
+    if(on){
+        if(btn.dataset.label === undefined) btn.dataset.label = btn.innerText;
+        btn.disabled = true; btn.classList.add('loading'); btn.innerText = text || "处理中…";
+    }else{
+        btn.disabled = false; btn.classList.remove('loading');
+        if(btn.dataset.label !== undefined) btn.innerText = btn.dataset.label;
+    }
+}
 (async () => {
     try {
         const r = await fetch("api_auth.php",{method:"POST",body:new URLSearchParams({act:"mail_status"}),cache:'no-store'});
@@ -164,7 +177,7 @@ document.getElementById("inviteBtn").onclick = async function(){
     const code = document.getElementById("inviteCode").value.trim().toUpperCase();
     const err = document.getElementById("err");
     if(!code){ err.style.color="#ff5555"; err.innerText="请先输入邀请码"; return; }
-    const btn = this; btn.disabled = true; btn.innerText = "登录中...";
+    const btn = this; setBtnLoading(btn, true);
     try{
         const r = await fetch("api_auth.php",{method:"POST",body:new URLSearchParams({act:"invite_login",invite:code}),cache:'no-store'});
         const d = await r.json();
@@ -176,11 +189,11 @@ document.getElementById("inviteBtn").onclick = async function(){
             location.href = "index.html";
         }else{
             err.style.color="#ff5555"; err.innerText = d.msg || "邀请码无效";
-            btn.disabled=false; btn.innerText="进 入";
+            setBtnLoading(btn, false);
         }
     }catch(e){
         err.style.color="#ff5555"; err.innerText="网络异常，请重试";
-        btn.disabled=false; btn.innerText="进 入";
+        setBtnLoading(btn, false);
     }
 };
 document.getElementById("inviteCode").addEventListener("keydown",e=>{ if(e.key==="Enter"){ e.stopPropagation(); document.getElementById("inviteBtn").click(); }});
@@ -224,16 +237,15 @@ async function login(capToken){
     const c = document.getElementById("code").value.trim();
     const btn = document.getElementById("loginBtn");
     if(!u || !p){ showErr("请输入账号和密码"); return; }
-    btn.disabled = true;
+    setBtnLoading(btn, true, "处理中…");
     const err = document.getElementById("err");
-    err.style.color = "#ff5555"; err.innerText = "登录中...";
     try{
         const r = await fetch("api_auth.php",{method:"POST",body:new URLSearchParams({act:"login",user:u,pwd:p,code:c,captcha:capToken})});
         const d = await r.json();
         if(d.code===1){ location.href="index.html"; }
-        else{ showErr(d.msg); btn.disabled = false; if(window.captchaReset) captchaReset(); }
+        else{ showErr(d.msg); setBtnLoading(btn, false); if(window.captchaReset) captchaReset(); }
     }catch(err){
-        showErr("网络异常，请重试"); btn.disabled = false;
+        showErr("网络异常，请重试"); setBtnLoading(btn, false);
     }
 }
 </script>
