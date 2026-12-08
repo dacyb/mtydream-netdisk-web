@@ -7,17 +7,40 @@
 <style>
 :root{--pri:#4f7cff;--pri2:#6ec3ff;--ink:#1e2a4a;--ink3:#8b95ad;--shadow:0 18px 50px rgba(79,124,255,.16)}
 *{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased}
-body{min-height:100vh;background:radial-gradient(720px 430px at 12% -5%,rgba(110,195,255,.22),transparent 60%),radial-gradient(600px 380px at 92% 6%,rgba(79,124,255,.16),transparent 60%),radial-gradient(620px 420px at 50% 112%,rgba(140,170,255,.12),transparent 60%),linear-gradient(150deg,#eaf1ff 0%,#e9f3ff 45%,#f0f6ff 100%);background-attachment:fixed;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px 16px}
-.box{background:rgba(255,255,255,.92);backdrop-filter:blur(10px);padding:36px 34px;border-radius:24px;box-shadow:var(--shadow);width:100%;max-width:420px;border:1px solid rgba(255,255,255,.9);animation:up .4s ease}
+body{min-height:100vh;background:radial-gradient(720px 430px at 12% -5%,rgba(110,195,255,.22),transparent 60%),radial-gradient(600px 380px at 92% 6%,rgba(79,124,255,.16),transparent 60%),radial-gradient(620px 420px at 50% 112%,rgba(140,170,255,.12),transparent 60%),linear-gradient(150deg,#eaf1ff 0%,#e9f3ff 45%,#f0f6ff 100%);background-attachment:fixed;display:flex;align-items:center;justify-content:center;padding:32px 16px}
+.wrap{width:100%;max-width:920px;display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center}
 @keyframes up{from{transform:translateY(16px);opacity:0}to{transform:translateY(0);opacity:1}}
-.logo{width:66px;height:66px;border-radius:20px;background:linear-gradient(135deg,#4f7cff 0%,#6ec3ff 55%,#8fd8ff 100%);color:#fff;display:flex;align-items:center;justify-content:center;font-size:25px;font-weight:800;margin:0 auto 16px;box-shadow:0 10px 24px rgba(79,124,255,.4),inset 0 1px 0 rgba(255,255,255,.35)}
-h2{text-align:center;margin-bottom:22px;color:var(--ink);font-size:24px;font-weight:800;letter-spacing:.5px}
+
+/* ===== 左侧品牌区 ===== */
+.brand{background:linear-gradient(155deg,#1d3a6e 0%,#2757c9 55%,#3b82ff 100%);border-radius:28px;padding:44px 38px;color:#fff;box-shadow:0 24px 60px rgba(39,87,201,.32);position:relative;overflow:hidden;animation:up .4s ease}
+.brand::before{content:"";position:absolute;right:-70px;top:-70px;width:220px;height:220px;border-radius:50%;background:rgba(255,255,255,.08)}
+.brand::after{content:"";position:absolute;left:-50px;bottom:-60px;width:180px;height:180px;border-radius:50%;background:rgba(125,211,252,.12)}
+.brand-logo{width:64px;height:64px;border-radius:19px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.25);display:flex;align-items:center;justify-content:center;margin-bottom:24px;position:relative;z-index:1}
+.brand-logo svg{width:38px;height:38px}
+.brand-name{font-size:27px;font-weight:800;letter-spacing:.5px;position:relative;z-index:1}
+.brand-slogan{margin-top:10px;font-size:15px;line-height:1.7;color:rgba(255,255,255,.85);position:relative;z-index:1}
+.points{list-style:none;margin-top:28px;display:flex;flex-direction:column;gap:15px;position:relative;z-index:1}
+.points li{display:flex;align-items:center;gap:12px;font-size:14.5px;color:rgba(255,255,255,.92)}
+.points .pt-ic{flex:0 0 34px;width:34px;height:34px;border-radius:11px;background:rgba(255,255,255,.15);display:flex;align-items:center;justify-content:center}
+.points .pt-ic svg{width:18px;height:18px}
+
+/* ===== 右侧表单卡片 ===== */
+.auth{display:flex;flex-direction:column;align-items:center}
+.card{background:rgba(255,255,255,.94);backdrop-filter:blur(10px);padding:32px 32px;border-radius:24px;box-shadow:var(--shadow);width:100%;max-width:420px;border:1px solid rgba(255,255,255,.9);animation:up .4s ease}
+.card-head{display:flex;align-items:center;gap:14px;margin-bottom:22px}
+.mini-logo{flex:0 0 46px;width:46px;height:46px;border-radius:14px;background:linear-gradient(135deg,#4f7cff 0%,#6ec3ff 55%,#8fd8ff 100%);display:flex;align-items:center;justify-content:center;box-shadow:0 8px 18px rgba(79,124,255,.35)}
+.mini-logo svg{width:27px;height:27px}
+.card-title{color:var(--ink);font-size:22px;font-weight:800;letter-spacing:.5px}
+.card-sub{margin-top:3px;font-size:13px;color:var(--ink3)}
 .field{position:relative;margin:13px 0}
-.field input{width:100%;height:48px;padding:0 16px;border:1px solid #dde4f0;border-radius:13px;font-size:15px;outline:none;background:#f7faff;transition:.2s}
+.field .ic{position:absolute;left:15px;top:50%;transform:translateY(-50%);width:18px;height:18px;color:#9aa8c7;pointer-events:none}
+.field .ic svg{width:18px;height:18px;display:block}
+.field input{width:100%;height:48px;padding:0 16px 0 44px;border:1px solid #dde4f0;border-radius:13px;font-size:15px;outline:none;background:#f7faff;transition:.2s}
 .field input:focus{border-color:var(--pri);background:#fff;box-shadow:0 0 0 4px rgba(79,124,255,.13)}
 .code-row{display:flex;gap:10px}
-.code-row input{flex:1}
-.code-btn{flex:0 0 auto;padding:0 15px;border:1px solid var(--pri);border-radius:13px;background:#fff;color:var(--pri);font-size:14px;font-weight:600;cursor:pointer;white-space:nowrap;transition:.2s}
+.code-row .field{flex:1;margin:0}
+.code-row .field input{padding-left:44px}
+.code-btn{flex:0 0 auto;height:48px;padding:0 15px;border:1px solid var(--pri);border-radius:13px;background:#fff;color:var(--pri);font-size:14px;font-weight:600;cursor:pointer;white-space:nowrap;transition:.2s}
 .code-btn:hover{background:var(--pri);color:#fff}
 .code-btn:disabled{background:#eef1f7;color:#aab3c5;border-color:#e0e5ef;cursor:not-allowed}
 .btn{width:100%;height:50px;border:none;border-radius:13px;background:linear-gradient(135deg,#4f7cff,#6ec3ff);color:#fff;font-size:16px;font-weight:700;cursor:pointer;margin-top:16px;box-shadow:0 8px 20px rgba(79,124,255,.35);transition:.2s;letter-spacing:2px;position:relative;overflow:hidden}
@@ -52,56 +75,98 @@ h2{text-align:center;margin-bottom:22px;color:var(--ink);font-size:24px;font-wei
 .link{text-align:center;margin-top:14px;font-size:14px;color:#8b95ad}
 .link a{color:#4f7cff;text-decoration:none;font-weight:600}
 .link a:hover{text-decoration:underline}
-footer{margin-top:36px;padding:18px 0;text-align:center;color:#9aa3b8;font-size:13px;border-top:1px solid rgba(228,233,245,.8);width:100%;max-width:420px}
+footer{margin-top:26px;padding:16px 0;text-align:center;color:#9aa3b8;font-size:13px;width:100%;max-width:420px}
 footer a{color:#9aa3b8;text-decoration:none;margin:0 8px}
 footer a:hover{color:#4f7cff}
+@media (max-width:880px){
+    .wrap{grid-template-columns:1fr;gap:0}
+    .brand{display:none}
+    .card{max-width:420px}
+}
+@media (max-width:420px){.card{padding:26px 22px;border-radius:20px}}
 </style>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="shortcut icon" href="favicon.svg">
 <link rel="apple-touch-icon" href="favicon.png">
 </head>
 <body>
-<div class="box">
-    <div class="logo">网</div>
-    <h2>创建账号</h2>
-    <div class="field"><input type="text" id="user" placeholder="用户名（不可重复）" autocomplete="username"></div>
-    <div id="mailFields">
-        <div class="field"><input type="text" id="email" placeholder="邮箱（用于人机验证与找回）" autocomplete="email"></div>
-        <div class="field">
-            <div class="code-row">
-                <input type="text" id="code" placeholder="邮箱验证码" inputmode="numeric" maxlength="6">
-                <button class="code-btn" id="sendBtn">发送验证码</button>
+<div class="wrap">
+    <aside class="brand">
+        <div class="brand-logo">
+            <svg viewBox="0 0 64 64"><path d="M15 46.5V17.5h7.6l9.4 12.9 9.4-12.9H49v29h-7.4V30.4L32 46.6 22.4 30.4v16.1z" fill="#fff"/><circle cx="47" cy="18" r="3.4" fill="#7dd3fc" opacity=".9"/></svg>
+        </div>
+        <h1 class="brand-name">mtydream 共享云盘</h1>
+        <p class="brand-slogan">注册即可获得属于你的云端空间，上传、存储、分享一站式完成。</p>
+        <ul class="points">
+            <li><span class="pt-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19a4.5 4.5 0 0 0 .4-8.98A6 6 0 0 0 6.2 9.5 4 4 0 0 0 7 17.5h10.5z"/></svg></span>云端存储，文件随身访问</li>
+            <li><span class="pt-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg></span>链接分享，提取码与时效可控</li>
+            <li><span class="pt-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span>账号加密，文件私密可靠</li>
+        </ul>
+    </aside>
+    <main class="auth">
+        <div class="card">
+            <div class="card-head">
+                <div class="mini-logo">
+                    <svg viewBox="0 0 64 64"><path d="M15 46.5V17.5h7.6l9.4 12.9 9.4-12.9H49v29h-7.4V30.4L32 46.6 22.4 30.4v16.1z" fill="#fff"/><circle cx="47" cy="18" r="3.4" fill="#7dd3fc" opacity=".9"/></svg>
+                </div>
+                <div>
+                    <div class="card-title">创建账号</div>
+                    <div class="card-sub">注册你的 mtydream 共享云盘账号</div>
+                </div>
             </div>
-            <div class="hint">点击发送后，验证码将发送至上方邮箱</div>
+            <div class="field">
+                <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-3.5 4.5-5 8-5s6.5 1.5 8 5"/></svg></span>
+                <input type="text" id="user" placeholder="用户名（不可重复）" autocomplete="username">
+            </div>
+            <div id="mailFields">
+                <div class="field">
+                    <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span>
+                    <input type="text" id="email" placeholder="邮箱（用于人机验证与找回）" autocomplete="email">
+                </div>
+                <div class="code-row">
+                    <div class="field">
+                        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="10" rx="2"/><path d="M7 11h.01M11 11h.01M15 11h.01"/></svg></span>
+                        <input type="text" id="code" placeholder="邮箱验证码" inputmode="numeric" maxlength="6">
+                    </div>
+                    <button class="code-btn" id="sendBtn">发送验证码</button>
+                </div>
+                <div class="hint">点击发送后，验证码将发送至上方邮箱</div>
+            </div>
+            <div class="field">
+                <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span>
+                <input type="password" id="pwd" placeholder="密码（至少6位）" autocomplete="new-password">
+            </div>
+            <div class="pwd-meter" id="pwdMeter">
+                <div class="pwd-bars"><i></i><i></i><i></i></div>
+                <div class="pwd-line">
+                    <span class="pwd-text" id="pwdText">密码强度</span>
+                    <span class="pwd-tip" id="pwdTip">建议 8 位以上，混合大小写、数字和符号</span>
+                </div>
+            </div>
+            <div class="field">
+                <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/><path d="M12 15v2"/></svg></span>
+                <input type="password" id="pwd2" placeholder="确认密码" autocomplete="new-password">
+            </div>
+            <div class="pwd-diff" id="pwdDiff">两次输入的密码不一致</div>
+            <div class="siyi-captcha" data-width="320"></div>
+            <div class="agree">
+                <label><input type="checkbox" id="ck"> 我已阅读并同意
+                <a href="useragreement.html">用户协议</a> 和 <a href="privacy.html">隐私协议</a></label>
+            </div>
+            <div class="err" id="err"></div>
+            <button class="btn" id="regBtn">注 册</button>
+            <div class="link">已有账号？<a href="login.html">去登录</a>　|　<a href="forgot.html">找回账号</a></div>
         </div>
-    </div>
-    <div class="field"><input type="password" id="pwd" placeholder="密码（至少6位）" autocomplete="new-password"></div>
-    <div class="pwd-meter" id="pwdMeter">
-        <div class="pwd-bars"><i></i><i></i><i></i></div>
-        <div class="pwd-line">
-            <span class="pwd-text" id="pwdText">密码强度</span>
-            <span class="pwd-tip" id="pwdTip">建议 8 位以上，混合大小写、数字和符号</span>
-        </div>
-    </div>
-    <div class="field"><input type="password" id="pwd2" placeholder="确认密码" autocomplete="new-password"></div>
-    <div class="pwd-diff" id="pwdDiff">两次输入的密码不一致</div>
-    <div class="siyi-captcha" data-width="320"></div>
-    <div class="agree">
-        <label><input type="checkbox" id="ck"> 我已阅读并同意
-        <a href="useragreement.html">用户协议</a> 和 <a href="privacy.html">隐私协议</a></label>
-    </div>
-    <div class="err" id="err"></div>
-    <button class="btn" id="regBtn">注 册</button>
-    <div class="link">已有账号？<a href="login.html">去登录</a>　|　<a href="forgot.html">找回账号</a></div>
+        <footer>
+            <p>
+                <a href="about.html">关于我们</a>
+                <a href="useragreement.html">用户协议</a>
+                <a href="privacy.html">隐私协议</a>
+                © 2026 哔哩哔哩 ~ 小红书 @东爱吃瑜宝 <span style="opacity:.55;font-size:13px">· V2.2.0</span>
+            </p>
+        </footer>
+    </main>
 </div>
-<footer>
-    <p>
-        <a href="about.html">关于我们</a>
-        <a href="useragreement.html">用户协议</a>
-        <a href="privacy.html">隐私协议</a>
-        © 2026 哔哩哔哩 ~ 小红书 @东爱吃瑜宝 <span style="opacity:.55;font-size:13px">· V2.2.0</span>
-    </p>
-</footer>
 <script src="captcha.js?v=20261207c"></script>
 <script>
 // ===== 密码强度识别：弱 / 中 / 强 =====
