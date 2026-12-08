@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>找回账号 · mtydream共享云盘</title>
+<style>
+:root{--pri:#4f7cff;--ink:#1e2a4a;--shadow:0 18px 50px rgba(79,124,255,.16)}
+*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased}
+body{min-height:100vh;background:radial-gradient(720px 430px at 12% -5%,rgba(110,195,255,.22),transparent 60%),radial-gradient(600px 380px at 92% 6%,rgba(79,124,255,.16),transparent 60%),radial-gradient(620px 420px at 50% 112%,rgba(140,170,255,.12),transparent 60%),linear-gradient(150deg,#eaf1ff 0%,#e9f3ff 45%,#f0f6ff 100%);background-attachment:fixed;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px 16px}
+.box{background:rgba(255,255,255,.92);backdrop-filter:blur(10px);padding:36px 34px;border-radius:24px;box-shadow:var(--shadow);width:100%;max-width:420px;border:1px solid rgba(255,255,255,.9);animation:up .4s ease}
+@keyframes up{from{transform:translateY(16px);opacity:0}to{transform:translateY(0);opacity:1}}
+.logo{width:66px;height:66px;border-radius:20px;background:linear-gradient(135deg,#4f7cff 0%,#6ec3ff 55%,#8fd8ff 100%);color:#fff;display:flex;align-items:center;justify-content:center;font-size:25px;font-weight:800;margin:0 auto 16px;box-shadow:0 10px 24px rgba(79,124,255,.4),inset 0 1px 0 rgba(255,255,255,.35)}
+h2{text-align:center;margin-bottom:12px;color:var(--ink);font-size:24px;font-weight:800;letter-spacing:.5px}
+.sub{text-align:center;color:#8b95ad;font-size:13px;margin-bottom:10px}
+.field{position:relative;margin:13px 0}
+.field input{width:100%;height:48px;padding:0 16px;border:1px solid #dde4f0;border-radius:13px;font-size:15px;outline:none;background:#f7faff;transition:.2s}
+.field input:focus{border-color:var(--pri);background:#fff;box-shadow:0 0 0 4px rgba(79,124,255,.13)}
+.code-row{display:flex;gap:10px}
+.code-row input{flex:1}
+.code-btn{flex:0 0 auto;padding:0 15px;border:1px solid var(--pri);border-radius:13px;background:#fff;color:var(--pri);font-size:14px;font-weight:600;cursor:pointer;white-space:nowrap;transition:.2s}
+.code-btn:hover{background:var(--pri);color:#fff}
+.code-btn:disabled{background:#eef1f7;color:#aab3c5;border-color:#e0e5ef;cursor:not-allowed}
+.btn{width:100%;height:50px;border:none;border-radius:13px;background:linear-gradient(135deg,#4f7cff,#6ec3ff);color:#fff;font-size:16px;font-weight:700;cursor:pointer;margin-top:16px;box-shadow:0 8px 20px rgba(79,124,255,.35);transition:.2s;letter-spacing:2px;position:relative;overflow:hidden}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(79,124,255,.45)}
+.btn:active{transform:translateY(0)}
+.result{margin-top:16px;background:#f0f7ff;border:1px solid #d9e9ff;border-radius:16px;padding:16px;display:none}
+.result b{color:#2b6cff}
+.result .uname{display:block;font-size:18px;font-weight:700;color:#1e2a4a;margin:6px 0}
+.err{color:#ff5555;font-size:13px;text-align:center;margin-top:12px;min-height:20px;font-weight:600}
+.link{text-align:center;margin-top:16px;font-size:14px;color:#8b95ad}
+.link a{color:var(--pri);text-decoration:none;font-weight:600}
+.link a:hover{text-decoration:underline}
+footer{margin-top:32px;padding:18px 0;text-align:center;color:#9aa3b8;font-size:13px;border-top:1px solid rgba(228,233,245,.8);width:100%;max-width:420px}
+footer a{color:#9aa3b8;text-decoration:none;margin:0 8px}
+footer a:hover{color:var(--pri)}
+</style>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="shortcut icon" href="favicon.svg">
+<link rel="apple-touch-icon" href="favicon.png">
+</head>
+<body>
+<div class="box">
+    <div class="logo">网</div>
+    <h2>找回账号</h2>
+    <div class="sub" id="subTxt">输入注册邮箱并完成验证，即可找回绑定的用户名</div>
+    <div id="forgotFields">
+        <div class="field"><input type="text" id="email" placeholder="注册邮箱" autocomplete="email"></div>
+        <div class="field">
+            <div class="code-row">
+                <input type="text" id="code" placeholder="邮箱验证码" inputmode="numeric" maxlength="6">
+                <button class="code-btn" id="sendBtn">发送验证码</button>
+            </div>
+        </div>
+    </div>
+    <div class="siyi-captcha" data-width="320"></div>
+    <div class="err" id="err"></div>
+    <button class="btn" id="findBtn">查 找 账 号</button>
+    <div class="result" id="result">
+        <b>该邮箱绑定的账号：</b>
+        <span id="names"></span>
+    </div>
+    <div class="link"><a href="login.html">返回登录</a>　|　<a href="register.html">注册新账号</a></div>
+</div>
+<footer>
+    <p>
+        <a href="about.html">关于我们</a>
+        <a href="useragreement.html">用户协议</a>
+        <a href="privacy.html">隐私协议</a>
+        © 2026 哔哩哔哩 ~ 小红书 @东爱吃瑜宝 <span style="opacity:.55;font-size:13px">· V2.2.0</span>
+    </p>
+</footer>
+<script src="captcha.js?v=20261207c"></script>
+<script>
+(async () => {
+    try {
+        const r = await fetch("api_auth.php",{method:"POST",body:new URLSearchParams({act:"mail_status"}),cache:'no-store'});
+        const d = await r.json();
+        const forgotOn = !!(d.scenes && d.scenes.forgot);
+        if(!forgotOn){
+            document.getElementById("forgotFields").style.display = "none";
+            document.getElementById("findBtn").style.display = "none";
+            document.getElementById("subTxt").innerText = "邮箱验证码功能已关闭，暂无法通过邮箱找回账号。如有需要请联系管理员。";
+        }
+    } catch(e){}
+})();
+document.getElementById("findBtn").onclick = find;
+document.getElementById("sendBtn").onclick = ()=> openCaptcha(sendCode);
+async function sendCode(capToken){
+    const e = document.getElementById("email").value.trim();
+    const err = document.getElementById("err");
+    if(!e){ err.style.color="#ff5555"; err.innerText = "请先填写注册邮箱"; return; }
+    const btn = document.getElementById("sendBtn");
+    btn.disabled = true; btn.innerText = "发送中...";
+    const r = await fetch("api_auth.php",{method:"POST",body:new URLSearchParams({act:"send_code",email:e,type:"forgot",captcha:capToken})});
+    const d = await r.json();
+    if(d.code===1){
+        err.style.color = "#2ecc71"; err.innerText = d.msg;
+        let cds = 60;
+        const timer = setInterval(()=>{
+            cds--; btn.innerText = cds + "s 后重发";
+            if(cds<=0){ clearInterval(timer); btn.innerText = "发送验证码"; btn.disabled = false; }
+        },1000);
+    }else{
+        err.style.color = "#ff5555"; err.innerText = d.msg;
+        btn.disabled = false; btn.innerText = "发送验证码";
+        if(window.captchaReset) captchaReset();
+    }
+}
+async function find(){
+    const e = document.getElementById("email").value.trim();
+    const c = document.getElementById("code").value.trim();
+    const err = document.getElementById("err");
+    if(!e || !c){ err.style.color="#ff5555"; err.innerText = "请填写邮箱和验证码"; return; }
+    err.style.color="#ff5555"; err.innerText = "查找中...";
+    const r = await fetch("api_auth.php",{method:"POST",body:new URLSearchParams({act:"forgot",email:e,code:c})});
+    const d = await r.json();
+    if(d.code===1){
+        err.innerText = "";
+        document.getElementById("names").innerHTML = d.usernames.map(n=>'<span class="uname">'+n+'</span>').join('');
+        document.getElementById("result").style.display = "block";
+    }else err.innerText = d.msg;
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>注册 · mtydream共享云盘</title>
+<style>
+:root{--pri:#4f7cff;--pri2:#6ec3ff;--ink:#1e2a4a;--ink3:#8b95ad;--shadow:0 18px 50px rgba(79,124,255,.16)}
+*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased}
+body{min-height:100vh;background:radial-gradient(720px 430px at 12% -5%,rgba(110,195,255,.22),transparent 60%),radial-gradient(600px 380px at 92% 6%,rgba(79,124,255,.16),transparent 60%),radial-gradient(620px 420px at 50% 112%,rgba(140,170,255,.12),transparent 60%),linear-gradient(150deg,#eaf1ff 0%,#e9f3ff 45%,#f0f6ff 100%);background-attachment:fixed;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px 16px}
+.box{background:rgba(255,255,255,.92);backdrop-filter:blur(10px);padding:36px 34px;border-radius:24px;box-shadow:var(--shadow);width:100%;max-width:420px;border:1px solid rgba(255,255,255,.9);animation:up .4s ease}
+@keyframes up{from{transform:translateY(16px);opacity:0}to{transform:translateY(0);opacity:1}}
+.logo{width:66px;height:66px;border-radius:20px;background:linear-gradient(135deg,#4f7cff 0%,#6ec3ff 55%,#8fd8ff 100%);color:#fff;display:flex;align-items:center;justify-content:center;font-size:25px;font-weight:800;margin:0 auto 16px;box-shadow:0 10px 24px rgba(79,124,255,.4),inset 0 1px 0 rgba(255,255,255,.35)}
+h2{text-align:center;margin-bottom:22px;color:var(--ink);font-size:24px;font-weight:800;letter-spacing:.5px}
+.field{position:relative;margin:13px 0}
+.field input{width:100%;height:48px;padding:0 16px;border:1px solid #dde4f0;border-radius:13px;font-size:15px;outline:none;background:#f7faff;transition:.2s}
+.field input:focus{border-color:var(--pri);background:#fff;box-shadow:0 0 0 4px rgba(79,124,255,.13)}
+.code-row{display:flex;gap:10px}
+.code-row input{flex:1}
+.code-btn{flex:0 0 auto;padding:0 15px;border:1px solid var(--pri);border-radius:13px;background:#fff;color:var(--pri);font-size:14px;font-weight:600;cursor:pointer;white-space:nowrap;transition:.2s}
+.code-btn:hover{background:var(--pri);color:#fff}
+.code-btn:disabled{background:#eef1f7;color:#aab3c5;border-color:#e0e5ef;cursor:not-allowed}
+.btn{width:100%;height:50px;border:none;border-radius:13px;background:linear-gradient(135deg,#4f7cff,#6ec3ff);color:#fff;font-size:16px;font-weight:700;cursor:pointer;margin-top:16px;box-shadow:0 8px 20px rgba(79,124,255,.35);transition:.2s;letter-spacing:2px;position:relative;overflow:hidden}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(79,124,255,.45)}
+.btn:active{transform:translateY(0)}
+.agree{margin:14px 0;font-size:13px;color:#55607a;background:#f7faff;border:1px solid #eef2ff;border-radius:13px;padding:11px 13px}
+.agree a{color:var(--pri);text-decoration:none;font-weight:600}
+.agree a:hover{text-decoration:underline}
+.agree input{width:auto!important;height:16px!important;padding:0;margin-right:6px;vertical-align:middle;accent-color:#4f7cff}
+.hint{font-size:12px;color:#9aa3b8;margin:6px 2px 0;line-height:1.5}
+/* iOS / Safari：输入框字号 <16px 会触发页面自动放大 */
+@media (max-width: 820px){
+    .field input,.code-row input{font-size:16px}
+}
+/* ===== 密码强度 ===== */
+.pwd-meter{margin:-4px 2px 0;max-height:0;overflow:hidden;opacity:0;transition:max-height .25s ease,opacity .25s ease}
+.pwd-meter.on{max-height:60px;opacity:1}
+.pwd-bars{display:flex;gap:5px;margin-top:8px}
+.pwd-bars i{flex:1;height:6px;border-radius:99px;background:#e8ecf5;transition:background .3s ease,box-shadow .3s ease}
+.pwd-line{display:flex;align-items:baseline;gap:8px;margin-top:7px;flex-wrap:wrap}
+.pwd-text{font-size:12.5px;font-weight:700;letter-spacing:.3px;transition:color .3s}
+.pwd-tip{font-size:11.5px;color:#9aa3b8;line-height:1.45}
+.pwd-meter.lv1 .pwd-bars i:nth-child(1){background:#ff5b5b;box-shadow:0 0 8px rgba(255,91,91,.45)}
+.pwd-meter.lv1 .pwd-text{color:#ff5b5b}
+.pwd-meter.lv2 .pwd-bars i:nth-child(-n+2){background:#f5a623;box-shadow:0 0 8px rgba(245,166,35,.45)}
+.pwd-meter.lv2 .pwd-text{color:#e08d00}
+.pwd-meter.lv3 .pwd-bars i{background:#2ecc71;box-shadow:0 0 8px rgba(46,204,113,.45)}
+.pwd-meter.lv3 .pwd-text{color:#22a95c}
+.pwd-diff{display:none;font-size:12px;color:#ff5b5b;font-weight:600;margin:-6px 2px 6px;padding-left:2px}
+.pwd-diff.on{display:block}
+.err{color:#ff5555;font-size:13px;text-align:center;margin-top:8px;min-height:20px;font-weight:600}
+.link{text-align:center;margin-top:14px;font-size:14px;color:#8b95ad}
+.link a{color:#4f7cff;text-decoration:none;font-weight:600}
+.link a:hover{text-decoration:underline}
+footer{margin-top:36px;padding:18px 0;text-align:center;color:#9aa3b8;font-size:13px;border-top:1px solid rgba(228,233,245,.8);width:100%;max-width:420px}
+footer a{color:#9aa3b8;text-decoration:none;margin:0 8px}
+footer a:hover{color:#4f7cff}
+</style>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="shortcut icon" href="favicon.svg">
+<link rel="apple-touch-icon" href="favicon.png">
+</head>
+<body>
+<div class="box">
+    <div class="logo">网</div>
+    <h2>创建账号</h2>
+    <div class="field"><input type="text" id="user" placeholder="用户名（不可重复）" autocomplete="username"></div>
+    <div id="mailFields">
+        <div class="field"><input type="text" id="email" placeholder="邮箱（用于人机验证与找回）" autocomplete="email"></div>
+        <div class="field">
+            <div class="code-row">
+                <input type="text" id="code" placeholder="邮箱验证码" inputmode="numeric" maxlength="6">
+                <button class="code-btn" id="sendBtn">发送验证码</button>
+            </div>
+            <div class="hint">点击发送后，验证码将发送至上方邮箱</div>
+        </div>
+    </div>
+    <div class="field"><input type="password" id="pwd" placeholder="密码（至少6位）" autocomplete="new-password"></div>
+    <div class="pwd-meter" id="pwdMeter">
+        <div class="pwd-bars"><i></i><i></i><i></i></div>
+        <div class="pwd-line">
+            <span class="pwd-text" id="pwdText">密码强度</span>
+            <span class="pwd-tip" id="pwdTip">建议 8 位以上，混合大小写、数字和符号</span>
+        </div>
+    </div>
+    <div class="field"><input type="password" id="pwd2" placeholder="确认密码" autocomplete="new-password"></div>
+    <div class="pwd-diff" id="pwdDiff">两次输入的密码不一致</div>
+    <div class="siyi-captcha" data-width="320"></div>
+    <div class="agree">
+        <label><input type="checkbox" id="ck"> 我已阅读并同意
+        <a href="useragreement.html">用户协议</a> 和 <a href="privacy.html">隐私协议</a></label>
+    </div>
+    <div class="err" id="err"></div>
+    <button class="btn" id="regBtn">注 册</button>
+    <div class="link">已有账号？<a href="login.html">去登录</a>　|　<a href="forgot.html">找回账号</a></div>
+</div>
+<footer>
+    <p>
+        <a href="about.html">关于我们</a>
+        <a href="useragreement.html">用户协议</a>
+        <a href="privacy.html">隐私协议</a>
+        © 2026 哔哩哔哩 ~ 小红书 @东爱吃瑜宝 <span style="opacity:.55;font-size:13px">· V2.2.0</span>
+    </p>
+</footer>
+<script src="captcha.js?v=20261207c"></script>
+<script>
+// ===== 密码强度识别：弱 / 中 / 强 =====
+function pwdLevel(p){
+    if(!p) return 0;
+    const hasLower = /[a-z]/.test(p);
+    const hasUpper = /[A-Z]/.test(p);
+    const hasNum   = /[0-9]/.test(p);
+    const hasSym   = /[^A-Za-z0-9]/.test(p);
+    const types = (hasLower?1:0)+(hasUpper?1:0)+(hasNum?1:0)+(hasSym?1:0);
+
+    // 明显弱密码：常见弱词 / 全同字符 / 连续键盘或数字序列
+    const common = /^(123456|1234567|12345678|123456789|1234567890|password|passwd|qwerty|qwerty123|abc123|admin|iloveyou|5201314|a123456|woaini|888888|666666|111111|000000|letmein|monkey|dragon)$/i.test(p);
+    const repeat = /^(.)\1+$/.test(p);
+    const seq    = /^(0123456789|123456789|abcdefghij|qwertyuiop|asdfghjkl)$/i.test(p);
+
+    if(common || repeat || seq) return 1;
+    if(p.length < 8) return 1;                          // 不足 8 位一律弱
+    const onlyDigit = /^[0-9]+$/.test(p);
+    const onlyAlpha = /^[A-Za-z]+$/.test(p);
+
+    let lv = 1;
+    // 中：8 位以上且至少两类字符（不是纯数字/纯字母）
+    if(p.length >= 8 && types >= 2 && !onlyDigit && !onlyAlpha) lv = 2;
+    // 强：10 位以上且三类及以上；或 12 位以上且两类及以上
+    if((p.length >= 10 && types >= 3) || (p.length >= 12 && types >= 2)) lv = 3;
+    return lv;
+}
+function renderPwd(){
+    const p = document.getElementById("pwd").value;
+    const meter = document.getElementById("pwdMeter");
+    const txt = document.getElementById("pwdText");
+    const tip = document.getElementById("pwdTip");
+    const lv = pwdLevel(p);
+    if(!p){ meter.classList.remove("on","lv1","lv2","lv3"); txt.innerText="密码强度"; tip.innerText="建议 8 位以上，混合大小写、数字和符号"; return; }
+    meter.classList.remove("lv1","lv2","lv3");
+    meter.classList.add("on");
+    if(lv === 1){ meter.classList.add("lv1"); txt.innerText = "弱密码"; tip.innerText = p.length < 8 ? "太短了，再加 " + (8-p.length) + " 位试试" : "纯数字/纯字母/常见组合太容易被猜到"; }
+    else if(lv === 2){ meter.classList.add("lv2"); txt.innerText = "中密码"; tip.innerText = "再补一个符号或大写字母，就能到强密码"; }
+    else { meter.classList.add("lv3"); txt.innerText = "强密码"; tip.innerText = "强度很好，请牢记"; }
+}
+function renderDiff(){
+    const p = document.getElementById("pwd").value;
+    const p2 = document.getElementById("pwd2").value;
+    document.getElementById("pwdDiff").classList.toggle("on", !!p2 && p !== p2);
+}
+document.getElementById("pwd").addEventListener("input", ()=>{ renderPwd(); renderDiff(); });
+document.getElementById("pwd2").addEventListener("input", renderDiff);
+renderPwd();
+
+// 草稿自动保存：中途退出/刷新页面不丢失已填内容
+(function(){
+    const KEY = 'regDraft';
+    try{
+        const s = JSON.parse(localStorage.getItem(KEY) || '{}');
+        if(s.user) document.getElementById('user').value = s.user;
+        if(s.email) document.getElementById('email').value = s.email;
+        if(s.pwd) document.getElementById('pwd').value = s.pwd;
+    }catch(e){}
+    function save(){
+        try{
+            localStorage.setItem(KEY, JSON.stringify({
+                user: document.getElementById('user').value.trim(),
+                email: document.getElementById('email').value.trim(),
+                pwd: document.getElementById('pwd').value
+            }));
+        }catch(e){}
+    }
+    ['user','email','pwd'].forEach(id=>{
+        document.getElementById(id).addEventListener('input', save);
+    });
+    renderPwd();   // 草稿恢复后同步刷新密码强度
+})();
+let mailOn = true;
+(async () => {
+    try {
+        const r = await fetch("api_auth.php",{method:"POST",body:new URLSearchParams({act:"mail_status"}),cache:'no-store'});
+        const d = await r.json();
+        mailOn = !!(d.scenes && d.scenes.register);
+        if(!mailOn){
+            document.getElementById("mailFields").style.display = "none";
+            document.getElementById("regBtn").innerText = "注 册（人机验证）";
+        }
+    } catch(e){}
+})();
+document.getElementById("regBtn").onclick = ()=> openCaptcha(reg);
+document.getElementById("sendBtn").onclick = ()=> openCaptcha(sendCode);
+function showErr(msg){
+    const err = document.getElementById('err');
+    err.style.color = "#ff5555"; err.innerText = msg;
+    try{ err.scrollIntoView({block:'center', behavior:'smooth'}); }catch(e){}
+}
+async function sendCode(capToken){
+    const e = document.getElementById("email").value.trim();
+    const err = document.getElementById("err");
+    if(!e){ showErr("请先填写邮箱"); return; }
+    const btn = document.getElementById("sendBtn");
+    btn.disabled = true; btn.innerText = "发送中...";
+    try{
+        const r = await fetch("api_auth.php",{method:"POST",body:new URLSearchParams({act:"send_code",email:e,type:"register",captcha:capToken})});
+        const d = await r.json();
+        if(d.code===1){
+            err.style.color = "#2ecc71"; err.innerText = d.msg;
+            let cds = 60;
+            const timer = setInterval(()=>{
+                cds--; btn.innerText = cds + "s 后重发";
+                if(cds<=0){ clearInterval(timer); btn.innerText = "发送验证码"; btn.disabled = false; }
+            },1000);
+        }else{
+            showErr(d.msg); btn.disabled = false; btn.innerText = "发送验证码";
+            if(window.captchaReset) captchaReset();
+        }
+    }catch(err){
+        showErr("网络异常，请重试"); btn.disabled = false; btn.innerText = "发送验证码";
+    }
+}
+async function reg(capToken){
+    const u = document.getElementById("user").value.trim();
+    const e = document.getElementById("email").value.trim();
+    const c = document.getElementById("code").value.trim();
+    const p = document.getElementById("pwd").value;
+    const p2 = document.getElementById("pwd2").value;
+    const btn = document.getElementById("regBtn");
+    if(!document.getElementById("ck").checked) return showErr("请先勾选同意协议");
+    if(!u || !p) return showErr("用户名和密码不能为空");
+    if(mailOn){
+        if(!e) return showErr("请填写邮箱");
+        if(!c) return showErr("请输入邮箱验证码");
+    }
+    if(p !== p2) return showErr("两次密码不一致");
+    if(p.length < 6) return showErr("密码至少6位");
+    btn.disabled = true;
+    const err = document.getElementById("err");
+    err.style.color="#ff5555"; err.innerText = "注册中...";
+    try{
+        const r = await fetch("api_auth.php",{method:"POST",body:new URLSearchParams({act:"register",user:u,pwd:p,email:e,code:c,captcha:capToken})});
+        const d = await r.json();
+        if(d.code===1){ err.innerText = "✅ 注册成功，正在跳转登录..."; try{ localStorage.removeItem('regDraft'); }catch(e){} setTimeout(()=>location.href="login.html", 800); }
+        else { showErr(d.msg); btn.disabled = false; if(window.captchaReset) captchaReset(); }
+    }catch(err){
+        showErr("网络异常，请重试"); btn.disabled = false;
+    }
+}
+</script>
+</body>
+</html>

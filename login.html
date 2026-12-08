@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>登录 · mtydream共享云盘</title>
+<style>
+:root{--pri:#4f7cff;--pri2:#6ec3ff;--ink:#1e2a4a;--ink2:#5a6c9e;--ink3:#8b95ad;--line:#e8eefb;--shadow:0 18px 50px rgba(79,124,255,.16)}
+*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased}
+body{min-height:100vh;background:radial-gradient(720px 430px at 12% -5%,rgba(110,195,255,.22),transparent 60%),radial-gradient(600px 380px at 92% 6%,rgba(79,124,255,.16),transparent 60%),radial-gradient(620px 420px at 50% 112%,rgba(140,170,255,.12),transparent 60%),linear-gradient(150deg,#eaf1ff 0%,#e9f3ff 45%,#f0f6ff 100%);background-attachment:fixed;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px 16px}
+.box{background:rgba(255,255,255,.92);backdrop-filter:blur(10px);padding:38px 34px;border-radius:24px;box-shadow:var(--shadow);width:100%;max-width:420px;border:1px solid rgba(255,255,255,.9);animation:up .4s ease}
+@keyframes up{from{transform:translateY(16px);opacity:0}to{transform:translateY(0);opacity:1}}
+.logo{width:66px;height:66px;border-radius:20px;background:linear-gradient(135deg,#4f7cff 0%,#6ec3ff 55%,#8fd8ff 100%);color:#fff;display:flex;align-items:center;justify-content:center;font-size:25px;font-weight:800;margin:0 auto 16px;box-shadow:0 10px 24px rgba(79,124,255,.4),inset 0 1px 0 rgba(255,255,255,.35)}
+h2{text-align:center;margin-bottom:24px;color:var(--ink);font-size:24px;font-weight:800;letter-spacing:.5px}
+.field{position:relative;margin:13px 0}
+.field input{width:100%;height:48px;padding:0 16px;border:1px solid #dde4f0;border-radius:13px;font-size:15px;outline:none;background:#f7faff;transition:.2s}
+.field input:focus{border-color:var(--pri);background:#fff;box-shadow:0 0 0 4px rgba(79,124,255,.13)}
+.code-row{display:flex;gap:10px}
+.code-row input{flex:1}
+.code-btn{flex:0 0 auto;padding:0 15px;border:1px solid var(--pri);border-radius:13px;background:#fff;color:var(--pri);font-size:14px;font-weight:600;cursor:pointer;white-space:nowrap;transition:.2s}
+.code-btn:hover{background:var(--pri);color:#fff}
+.code-btn:disabled{background:#eef1f7;color:#aab3c5;border-color:#e0e5ef;cursor:not-allowed}
+.btn{width:100%;height:50px;border:none;border-radius:13px;background:linear-gradient(135deg,#4f7cff,#6ec3ff);color:#fff;font-size:16px;font-weight:700;cursor:pointer;margin-top:16px;box-shadow:0 8px 20px rgba(79,124,255,.35);transition:.2s;letter-spacing:2px;position:relative;overflow:hidden}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(79,124,255,.45)}
+.btn:active{transform:translateY(0)}
+.link{text-align:center;margin-top:20px;font-size:14px;color:var(--ink3)}
+.link a{color:var(--pri);text-decoration:none;font-weight:600}
+.link a:hover{text-decoration:underline}
+.hint{font-size:12px;color:#9aa3b8;margin:6px 2px 0;line-height:1.5}
+.err{color:#ff5555;font-size:13px;text-align:center;margin-top:12px;min-height:20px;font-weight:600}
+footer{margin-top:32px;padding:18px 0;text-align:center;color:#9aa3b8;font-size:13px;border-top:1px solid rgba(228,233,245,.8);width:100%;max-width:420px}
+footer a{color:#9aa3b8;text-decoration:none;margin:0 8px}
+footer a:hover{color:var(--pri)}
+.invite-entry{margin-top:18px;text-align:center;font-size:12.5px;color:#aab3c5;letter-spacing:.3px}
+.invite-entry b{color:var(--pri);cursor:pointer;font-weight:600;border-bottom:1px dashed rgba(79,124,255,.5);padding-bottom:1px}
+.invite-entry b:hover{color:#2b5fe0}
+.invite-panel{display:none;margin-top:14px;padding:16px;border-radius:16px;background:#f7f9ff;border:1px solid #e4ecff}
+.invite-panel.show{display:block}
+.invite-panel .tip{font-size:12px;color:#8b95ad;margin-bottom:10px;line-height:1.6}
+@media (max-width:420px){.box{padding:30px 22px;border-radius:20px}}
+</style>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="shortcut icon" href="favicon.svg">
+<link rel="apple-touch-icon" href="favicon.png">
+</head>
+<body>
+<div class="box">
+    <div class="logo">网</div>
+    <h2>欢迎回来</h2>
+    <div class="field"><input type="text" id="user" placeholder="用户名或邮箱" autocomplete="username"></div>
+    <div class="field"><input type="password" id="pwd" placeholder="密码" autocomplete="current-password"></div>
+    <div id="mailFields">
+        <div class="field">
+            <div class="code-row">
+                <input type="text" id="code" placeholder="邮箱验证码" inputmode="numeric" maxlength="6">
+                <button class="code-btn" id="sendBtn">发送验证码</button>
+            </div>
+            <div class="hint">输入用户名或邮箱即可，验证码会发送到该账号绑定的邮箱</div>
+        </div>
+    </div>
+    <div class="siyi-captcha" data-width="320"></div>
+    <div class="err" id="err"></div>
+    <button class="btn" id="loginBtn">登 录</button>
+    <div class="link">
+        还没有账号？<a href="register.html">免费注册</a>　|　
+        <a href="forgot.html">找回账号</a>　|　<a href="index.html">返回首页</a>
+    </div>
+    <div class="invite-entry">有邀请码？<b onclick="toggleInvite()">点此用邀请码直接进入</b></div>
+    <div class="invite-panel" id="invitePanel">
+        <div class="tip">输入管理员发放的邀请码，可直接登入对应账号（无需密码）。登录后建议尽快设置自己的密码。</div>
+        <div class="field"><input type="text" id="inviteCode" placeholder="邀请码（10 位字母数字）" maxlength="14" style="text-transform:uppercase;letter-spacing:2px;text-align:center"></div>
+        <button class="btn" id="inviteBtn" style="background:#141b2d">进 入</button>
+    </div>
+</div>
+<footer>
+    <p>
+        <a href="about.html">关于我们</a>
+        <a href="useragreement.html">用户协议</a>
+        <a href="privacy.html">隐私协议</a>
+        © 2026 哔哩哔哩 ~ 小红书 @东爱吃瑜宝 <span style="opacity:.55;font-size:13px">· V2.2.0</span>
+    </p>
+</footer>
+<script src="captcha.js?v=20261207c"></script>
+<script>
+let mailOn = true;
+(async () => {
+    try {
+        const r = await fetch("api_auth.php",{method:"POST",body:new URLSearchParams({act:"mail_status"}),cache:'no-store'});
+        const d = await r.json();
+        mailOn = !!(d.scenes && d.scenes.login);
+        if(!mailOn){
+            document.getElementById("mailFields").style.display = "none";
+            document.getElementById("loginBtn").innerText = "登 录（人机验证）";
+        }
+    } catch(e){}
+})();
+function toggleInvite(){
+    const p = document.getElementById("invitePanel");
+    p.classList.toggle("show");
+    if(p.classList.contains("show")){ setTimeout(()=>document.getElementById("inviteCode").focus(),100); }
+}
+document.getElementById("inviteBtn").onclick = async function(){
+    const code = document.getElementById("inviteCode").value.trim().toUpperCase();
+    const err = document.getElementById("err");
+    if(!code){ err.style.color="#ff5555"; err.innerText="请先输入邀请码"; return; }
+    const btn = this; btn.disabled = true; btn.innerText = "登录中...";
+    try{
+        const r = await fetch("api_auth.php",{method:"POST",body:new URLSearchParams({act:"invite_login",invite:code}),cache:'no-store'});
+        const d = await r.json();
+        if(d.code===1){
+            try{
+                sessionStorage.setItem("inviteLogin","1");
+                sessionStorage.setItem("inviteTips",(d.tips||[]).join("|"));
+            }catch(e){}
+            location.href = "index.html";
+        }else{
+            err.style.color="#ff5555"; err.innerText = d.msg || "邀请码无效";
+            btn.disabled=false; btn.innerText="进 入";
+        }
+    }catch(e){
+        err.style.color="#ff5555"; err.innerText="网络异常，请重试";
+        btn.disabled=false; btn.innerText="进 入";
+    }
+};
+document.getElementById("inviteCode").addEventListener("keydown",e=>{ if(e.key==="Enter"){ e.stopPropagation(); document.getElementById("inviteBtn").click(); }});
+document.getElementById("loginBtn").onclick = ()=> openCaptcha(login);
+document.getElementById("sendBtn").onclick = ()=> openCaptcha(sendCode);
+document.addEventListener("keydown",e=>{ if(e.key==='Enter') openCaptcha(login); });
+let cds = 0;
+function showErr(msg){
+    const err = document.getElementById('err');
+    err.style.color = "#ff5555"; err.innerText = msg;
+    try{ err.scrollIntoView({block:'center', behavior:'smooth'}); }catch(e){}
+}
+async function sendCode(capToken){
+    const u = document.getElementById("user").value.trim();
+    const err = document.getElementById("err");
+    if(!u){ showErr("请先输入用户名或邮箱"); return; }
+    const btn = document.getElementById("sendBtn");
+    btn.disabled = true;
+    btn.innerText = "发送中...";
+    try{
+        const r = await fetch("api_auth.php",{method:"POST",body:new URLSearchParams({act:"send_code",email:u,type:"login",captcha:capToken})});
+        const d = await r.json();
+        if(d.code===1){
+            err.style.color = "#2ecc71"; err.innerText = d.msg;
+            cds = 60;
+            const timer = setInterval(()=>{
+                cds--; btn.innerText = cds + "s 后重发";
+                if(cds<=0){ clearInterval(timer); btn.innerText = "发送验证码"; btn.disabled = false; }
+            },1000);
+        }else{
+            showErr(d.msg); btn.disabled = false; btn.innerText = "发送验证码";
+            if(window.captchaReset) captchaReset();
+        }
+    }catch(err){
+        showErr("网络异常，请重试"); btn.disabled = false; btn.innerText = "发送验证码";
+    }
+}
+async function login(capToken){
+    const u = document.getElementById("user").value.trim();
+    const p = document.getElementById("pwd").value;
+    const c = document.getElementById("code").value.trim();
+    const btn = document.getElementById("loginBtn");
+    if(!u || !p){ showErr("请输入账号和密码"); return; }
+    btn.disabled = true;
+    const err = document.getElementById("err");
+    err.style.color = "#ff5555"; err.innerText = "登录中...";
+    try{
+        const r = await fetch("api_auth.php",{method:"POST",body:new URLSearchParams({act:"login",user:u,pwd:p,code:c,captcha:capToken})});
+        const d = await r.json();
+        if(d.code===1){ location.href="index.html"; }
+        else{ showErr(d.msg); btn.disabled = false; if(window.captchaReset) captchaReset(); }
+    }catch(err){
+        showErr("网络异常，请重试"); btn.disabled = false;
+    }
+}
+</script>
+</body>
+</html>
