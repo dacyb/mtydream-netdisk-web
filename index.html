@@ -456,7 +456,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--pri);box-shadow:0 0 0
 <!-- toast -->
 <div class="toast-wrap" id="toastWrap"></div>
 
-<script src="captcha.js?v=20261207c"></script>
+<script src="captcha.js?v=20261029a"></script>
 <script>
 const API_FILE = "api_file.php";
 const API_AUTH = "api_auth.php";
@@ -490,14 +490,14 @@ function confirmBox(msg, cb){
         '<button class="btn btn-gray" onclick="closeModal()">取消</button><button class="btn btn-danger" id="cfmBtn">确定</button>');
     document.getElementById("cfmBtn").onclick = ()=>{ closeModal(); cb && cb(); };
 }
-function promptBox(title, placeholder, cb){
-    showModal(title, '<input type="text" id="pmtInput" placeholder="'+esc(placeholder||'')+'">',
+function promptBox(title, placeholder, cb, defVal){
+    showModal(title, '<input type="text" id="pmtInput" placeholder="'+esc(placeholder||'')+'" value="'+esc(defVal||'')+'">',
         '<button class="btn btn-gray" onclick="closeModal()">取消</button><button class="btn" id="pmtOk">确定</button>');
     document.getElementById("pmtOk").onclick = ()=>{
         const v = document.getElementById("pmtInput").value.trim();
         closeModal(); cb && cb(v);
     };
-    setTimeout(()=>{ const i=document.getElementById("pmtInput"); if(i) i.focus(); }, 50);
+    setTimeout(()=>{ const i=document.getElementById("pmtInput"); if(i){ i.focus(); if(defVal) i.select(); } }, 50);
 }
 function copyText(text, tip){
     const done = ()=>{ toast(tip || "已复制到剪贴板"); };
@@ -848,8 +848,9 @@ function render(arr){
     arr.forEach(f=>{
         const permTag = {public:'<span class="perm-tag perm-public">广场</span>',pwd:'<span class="perm-tag perm-pwd">密码</span>',link:'<span class="perm-tag perm-link">链接</span>',private:'<span class="perm-tag perm-private">私密</span>'}[f.perm]||'';
         const topTag = f.top ? '<span class="top-tag">⭐ 置顶</span>' : '';
-        const isImg = /\.(jpg|jpeg|png|gif|webp)$/i.test(f.name);
-        const icon = fileIcon(f.name);
+        const fExt = (f.ext || (String(f.name).includes('.') ? String(f.name).split('.').pop() : '')).toLowerCase();
+        const isImg = /^(jpg|jpeg|png|gif|webp|bmp)$/.test(fExt);
+        const icon = fileIcon('.'+fExt);
         const div = document.createElement("div");
         div.className = "file-item";
         div.innerHTML = `
@@ -872,7 +873,7 @@ function render(arr){
 }
 function fileIcon(name){
     const n = name.toLowerCase();
-    if(/\.(jpg|jpeg|png|gif|webp)$/i.test(n)) return '<span class="f-ico ico-img">🖼</span>';
+    if(/\.(jpg|jpeg|png|gif|webp|bmp|svg)$/i.test(n)) return '<span class="f-ico ico-img">🖼</span>';
     if(/\.(zip|rar|7z|tar|gz)$/i.test(n)) return '<span class="f-ico ico-zip">🗜</span>';
     if(/\.(pdf|doc|docx|xls|xlsx|csv|txt|md)$/i.test(n)) return '<span class="f-ico ico-doc">📄</span>';
     if(/\.(mp4|avi|mov|mkv|webm)$/i.test(n)) return '<span class="f-ico ico-vid">🎬</span>';
@@ -910,11 +911,16 @@ function preview(id){
         '<button class="btn btn-gray" onclick="closeModal()">关闭</button><button class="btn" onclick="closeModal();download(\''+id+'\',\'\')">下载</button>');
 }
 async function renameF(id){
-    promptBox("重命名文件", "输入新文件名", async n=>{
+    const f = (fileList||[]).find(x=>x.id===id) || {};
+    const oldName = f.name || '';
+    const ext = f.ext ? ('.'+f.ext) : (/\.([^.\/]+)$/.test(oldName) ? '.'+oldName.replace(/^.*\./,'') : '');
+    promptBox("重命名文件", ext? "只改名字即可，后缀 "+ext+" 会自动保留" : "输入新文件名", async n=>{
         if(!n) return;
-        const r = await fetch(API_FILE,{method:"POST",body:new URLSearchParams({act:"rename",id,newname:n}), cache:'no-store'});
+        let name = n;
+        if(ext && !/\.[^.\/]+$/.test(name)){ name += ext; toast("已自动补全后缀 "+ext, "ok"); }
+        const r = await fetch(API_FILE,{method:"POST",body:new URLSearchParams({act:"rename",id,newname:name}), cache:'no-store'});
         const d = await r.json(); toast(d.msg, d.code===1?'ok':'err'); loadList();
-    });
+    }, oldName);
 }
 async function delF(id){
     confirmBox("确定将文件移入回收站？", async ()=>{
