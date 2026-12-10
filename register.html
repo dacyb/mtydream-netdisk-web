@@ -153,10 +153,6 @@ footer a:hover{color:#4f7cff}
             </div>
             <div class="pwd-diff" id="pwdDiff">两次输入的密码不一致</div>
             <div class="siyi-captcha" data-width="320"></div>
-            <div style="margin:2px 0 12px;padding:12px;border:1px solid #e6ecf7;border-radius:10px;background:#fafcff">
-                <div id="crTip" style="font-size:12px;color:#94a3b8;margin-bottom:8px;text-align:center">安全验证 · 请拖动下方滑块</div>
-                <div id="crBox" style="width:100%"></div>
-            </div>
             <div class="agree">
                 <label><input type="checkbox" id="ck"> 我已阅读并同意
                 <a href="useragreement.html">用户协议</a> 和 <a href="privacy.html">隐私协议</a></label>
@@ -198,12 +194,20 @@ footer a:hover{color:#4f7cff}
     var regBtn=document.getElementById('regBtn'), sendBtn=document.getElementById('sendBtn');
     if(regBtn) regBtn.disabled=true;
     if(sendBtn) sendBtn.disabled=true;
-    var wrap=document.getElementById('crBox');
-    if(wrap) mountCR(wrap, function(){
-        if(regBtn) regBtn.disabled=false;
-        if(sendBtn) sendBtn.disabled=false;
-        var tip=document.getElementById('crTip');
-        if(tip){ tip.textContent='安全验证已通过'; tip.style.color='#16a34a'; }
+    function unlock(){ if(regBtn) regBtn.disabled=false; if(sendBtn) sendBtn.disabled=false; }
+    var ov=document.createElement('div');
+    ov.id='__crGate';
+    ov.style.cssText='position:fixed;top:0;left:0;right:0;bottom:0;z-index:99999;background:rgba(238,244,253,.96);display:flex;align-items:center;justify-content:center;transition:opacity .25s';
+    ov.innerHTML='<div style="background:#fff;border-radius:20px;padding:32px 34px 28px;box-shadow:0 24px 60px rgba(30,58,95,.14);display:flex;flex-direction:column;align-items:center">'
+        + '<div style="width:46px;height:46px;border-radius:14px;background:linear-gradient(135deg,#3b82f6,#6366f1);display:flex;align-items:center;justify-content:center;margin-bottom:14px">'
+        + '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div>'
+        + '<div style="font-size:19px;font-weight:600;color:#1e3a5f;margin-bottom:6px">安全验证</div>'
+        + '<div style="font-size:13px;color:#8a97b1;margin-bottom:16px">拖动下方滑块通过后继续注册</div>'
+        + '<div id="crBox" style="width:300px;max-width:80vw"></div></div>';
+    document.body.appendChild(ov);
+    mountCR(ov.querySelector('#crBox'), function(){
+        ov.style.opacity='0';
+        setTimeout(function(){ try{ov.remove()}catch(e){} unlock(); },260);
     });
 })();
 </script>
