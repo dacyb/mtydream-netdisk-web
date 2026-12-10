@@ -91,6 +91,7 @@ footer a:hover{color:#4f7cff}
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="shortcut icon" href="favicon.svg">
 <link rel="apple-touch-icon" href="favicon.png">
+<style>#regBtn:disabled,#sendBtn:disabled{opacity:.55;cursor:not-allowed}</style>
 </head>
 <body>
 <div class="wrap">
@@ -152,6 +153,10 @@ footer a:hover{color:#4f7cff}
             </div>
             <div class="pwd-diff" id="pwdDiff">两次输入的密码不一致</div>
             <div class="siyi-captcha" data-width="320"></div>
+            <div style="margin:2px 0 12px;padding:12px;border:1px solid #e6ecf7;border-radius:10px;background:#fafcff">
+                <div id="crTip" style="font-size:12px;color:#94a3b8;margin-bottom:8px;text-align:center">安全验证 · 请拖动下方滑块</div>
+                <div id="crBox" style="width:100%"></div>
+            </div>
             <div class="agree">
                 <label><input type="checkbox" id="ck"> 我已阅读并同意
                 <a href="useragreement.html">用户协议</a> 和 <a href="privacy.html">隐私协议</a></label>
@@ -170,7 +175,39 @@ footer a:hover{color:#4f7cff}
         </footer>
     </main>
 </div>
-<script src="captcha.js?v=20261207c"></script>
+<script>
+// ===== 思弈云 CR 内嵌滑块验证（iframe 隔离，避免覆盖 window.CR 破坏 AI 验证码）=====
+(function(){
+    function mountCR(wrap, onPass){
+        var f=document.createElement('iframe');
+        f.style.cssText='width:100%;height:96px;border:0;background:transparent;display:block';
+        f.setAttribute('title','安全验证');
+        wrap.appendChild(f);
+        var html='<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;padding:0;background:transparent;overflow:hidden}#cr-box>div{box-sizing:border-box}body{display:flex;justify-content:center;align-items:center;height:100%}</style></head><body><div id="cr-box" style="width:100%;max-width:300px"></div>'
+            + '<scr'+'ipt src="https://ck.siyiyun.cn/cdn/cr.js"><\/scr'+'ipt>'
+            + '<scr'+'ipt>(function(){var c=window.CR.init({id:"cr-box",width:"100%",maxWidth:"300px"});var t=setInterval(function(){if(c.__cr_verified){clearInterval(t);try{parent.postMessage({__crPass:1},"*")}catch(e){}}},250)})();<\/scr'+'ipt>'
+            + '</body></html>';
+        var d=f.contentDocument||f.contentWindow.document;
+        d.open(); d.write(html); d.close();
+        window.addEventListener('message', function(e){
+            if(e.source===f.contentWindow && e.data && e.data.__crPass){ try{f.remove()}catch(x){} onPass(); }
+        });
+    }
+    window.__mountCR = mountCR;
+
+    var regBtn=document.getElementById('regBtn'), sendBtn=document.getElementById('sendBtn');
+    if(regBtn) regBtn.disabled=true;
+    if(sendBtn) sendBtn.disabled=true;
+    var wrap=document.getElementById('crBox');
+    if(wrap) mountCR(wrap, function(){
+        if(regBtn) regBtn.disabled=false;
+        if(sendBtn) sendBtn.disabled=false;
+        var tip=document.getElementById('crTip');
+        if(tip){ tip.textContent='安全验证已通过'; tip.style.color='#16a34a'; }
+    });
+})();
+</script>
+<script src="captcha.js?v=20261029a"></script>
 <script>
 // ===== 密码强度识别：弱 / 中 / 强 =====
 function pwdLevel(p){
