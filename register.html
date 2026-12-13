@@ -27,6 +27,8 @@ body{min-height:100vh;background:radial-gradient(720px 430px at 12% -5%,rgba(110
 /* ===== 右侧表单卡片 ===== */
 .auth{display:flex;flex-direction:column;align-items:center}
 .card{background:rgba(255,255,255,.94);backdrop-filter:blur(10px);padding:32px 32px;border-radius:24px;box-shadow:var(--shadow);width:100%;max-width:420px;border:1px solid rgba(255,255,255,.9);animation:up .4s ease}
+.back-home{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:#4f7cff;text-decoration:none;margin-bottom:14px}
+.back-home:hover{text-decoration:underline}
 .card-head{display:flex;align-items:center;gap:14px;margin-bottom:22px}
 .mini-logo{flex:0 0 46px;width:46px;height:46px;border-radius:14px;background:linear-gradient(135deg,#4f7cff 0%,#6ec3ff 55%,#8fd8ff 100%);display:flex;align-items:center;justify-content:center;box-shadow:0 8px 18px rgba(79,124,255,.35)}
 .mini-logo svg{width:27px;height:27px}
@@ -81,6 +83,7 @@ body{min-height:100vh;background:radial-gradient(720px 430px at 12% -5%,rgba(110
 footer{margin-top:26px;padding:16px 0;text-align:center;color:#9aa3b8;font-size:13px;width:100%;max-width:420px}
 footer a{color:#9aa3b8;text-decoration:none;margin:0 8px}
 footer a:hover{color:#4f7cff}
+.copy{margin-top:8px;font-size:11px;white-space:nowrap;opacity:.85}.copy span{opacity:.55}
 @media (max-width:880px){
     .wrap{grid-template-columns:1fr;gap:0}
     .brand{display:none}
@@ -109,6 +112,7 @@ footer a:hover{color:#4f7cff}
     </aside>
     <main class="auth">
         <div class="card">
+            <a class="back-home" href="index.html">← 返回首页</a>
             <div class="card-head">
                 <div class="mini-logo">
                     <svg viewBox="0 0 64 64"><path d="M15 46.5V17.5h7.6l9.4 12.9 9.4-12.9H49v29h-7.4V30.4L32 46.6 22.4 30.4v16.1z" fill="#fff"/><circle cx="47" cy="18" r="3.4" fill="#7dd3fc" opacity=".9"/></svg>
@@ -166,8 +170,8 @@ footer a:hover{color:#4f7cff}
                 <a href="about.html">关于我们</a>
                 <a href="useragreement.html">用户协议</a>
                 <a href="privacy.html">隐私协议</a>
-                © 2026 哔哩哔哩 ~ 小红书 @东爱吃瑜宝 <span style="opacity:.55;font-size:13px">· V2.2.0</span>
             </p>
+            <div class="copy">© 2026 mtydream网盘 · mtydream cloud 版权所有 <span>· V2.2.1</span></div>
         </footer>
     </main>
 </div>
@@ -211,7 +215,7 @@ footer a:hover{color:#4f7cff}
     });
 })();
 </script>
-<script src="captcha.js?v=20261212a"></script>
+<script src="captcha.js?v=20261212b"></script>
 <script>
 // ===== 密码强度识别：弱 / 中 / 强 =====
 function pwdLevel(p){

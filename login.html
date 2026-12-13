@@ -27,6 +27,8 @@ body{min-height:100vh;background:radial-gradient(720px 430px at 12% -5%,rgba(110
 /* ===== 右侧表单卡片 ===== */
 .auth{display:flex;flex-direction:column;align-items:center}
 .card{background:rgba(255,255,255,.94);backdrop-filter:blur(10px);padding:34px 32px;border-radius:24px;box-shadow:var(--shadow);width:100%;max-width:420px;border:1px solid rgba(255,255,255,.9);animation:up .4s ease}
+.back-home{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:#4f7cff;text-decoration:none;margin-bottom:14px}
+.back-home:hover{text-decoration:underline}
 .card-head{display:flex;align-items:center;gap:14px;margin-bottom:24px}
 .mini-logo{flex:0 0 46px;width:46px;height:46px;border-radius:14px;background:linear-gradient(135deg,#4f7cff 0%,#6ec3ff 55%,#8fd8ff 100%);display:flex;align-items:center;justify-content:center;box-shadow:0 8px 18px rgba(79,124,255,.35)}
 .mini-logo svg{width:27px;height:27px}
@@ -91,6 +93,7 @@ footer a:hover{color:var(--pri)}
     </aside>
     <main class="auth">
         <div class="card">
+            <a class="back-home" href="index.html">← 返回首页</a>
             <div class="card-head">
                 <div class="mini-logo">
                     <svg viewBox="0 0 64 64"><path d="M15 46.5V17.5h7.6l9.4 12.9 9.4-12.9H49v29h-7.4V30.4L32 46.6 22.4 30.4v16.1z" fill="#fff"/><circle cx="47" cy="18" r="3.4" fill="#7dd3fc" opacity=".9"/></svg>
