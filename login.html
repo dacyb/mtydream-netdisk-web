@@ -15,8 +15,8 @@ body{min-height:100vh;background:radial-gradient(720px 430px at 12% -5%,rgba(110
 .brand{background:linear-gradient(155deg,#1d3a6e 0%,#2757c9 55%,#3b82ff 100%);border-radius:28px;padding:44px 38px;color:#fff;box-shadow:0 24px 60px rgba(39,87,201,.32);position:relative;overflow:hidden;animation:up .4s ease}
 .brand::before{content:"";position:absolute;right:-70px;top:-70px;width:220px;height:220px;border-radius:50%;background:rgba(255,255,255,.08)}
 .brand::after{content:"";position:absolute;left:-50px;bottom:-60px;width:180px;height:180px;border-radius:50%;background:rgba(125,211,252,.12)}
-.brand-logo{width:64px;height:64px;border-radius:19px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.25);display:flex;align-items:center;justify-content:center;margin-bottom:24px;position:relative;z-index:1}
-.brand-logo svg{width:38px;height:38px}
+.brand-logo{width:64px;height:64px;border-radius:19px;overflow:hidden;display:flex;align-items:center;justify-content:center;margin-bottom:24px;position:relative;z-index:1}
+.brand-logo img{width:100%;height:100%;object-fit:cover;display:block}
 .brand-name{font-size:27px;font-weight:800;letter-spacing:.5px;position:relative;z-index:1}
 .brand-slogan{margin-top:10px;font-size:15px;line-height:1.7;color:rgba(255,255,255,.85);position:relative;z-index:1}
 .points{list-style:none;margin-top:28px;display:flex;flex-direction:column;gap:15px;position:relative;z-index:1}
@@ -30,8 +30,8 @@ body{min-height:100vh;background:radial-gradient(720px 430px at 12% -5%,rgba(110
 .back-home{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:#4f7cff;text-decoration:none;margin-bottom:14px}
 .back-home:hover{text-decoration:underline}
 .card-head{display:flex;align-items:center;gap:14px;margin-bottom:24px}
-.mini-logo{flex:0 0 46px;width:46px;height:46px;border-radius:14px;background:linear-gradient(135deg,#4f7cff 0%,#6ec3ff 55%,#8fd8ff 100%);display:flex;align-items:center;justify-content:center;box-shadow:0 8px 18px rgba(79,124,255,.35)}
-.mini-logo svg{width:27px;height:27px}
+.mini-logo{flex:0 0 46px;width:46px;height:46px;border-radius:14px;overflow:hidden;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 18px rgba(79,124,255,.35)}
+.mini-logo img{width:100%;height:100%;object-fit:cover;display:block}
 .card-title{color:var(--ink);font-size:22px;font-weight:800;letter-spacing:.5px}
 .card-sub{margin-top:3px;font-size:13px;color:var(--ink3)}
 .field{position:relative;margin:13px 0}
@@ -81,7 +81,7 @@ footer a:hover{color:var(--pri)}
 <div class="wrap">
     <aside class="brand">
         <div class="brand-logo">
-            <svg viewBox="0 0 64 64"><path d="M15 46.5V17.5h7.6l9.4 12.9 9.4-12.9H49v29h-7.4V30.4L32 46.6 22.4 30.4v16.1z" fill="#fff"/><circle cx="47" cy="18" r="3.4" fill="#7dd3fc" opacity=".9"/></svg>
+            <img src="favicon.png" alt="mtydream 云盘">
         </div>
         <h1 class="brand-name">mtydream 共享云盘</h1>
         <p class="brand-slogan">安全、便捷的个人文件存储与分享平台，资料随身存取，链接一键共享。</p>
@@ -96,7 +96,7 @@ footer a:hover{color:var(--pri)}
             <a class="back-home" href="index.html">← 返回首页</a>
             <div class="card-head">
                 <div class="mini-logo">
-                    <svg viewBox="0 0 64 64"><path d="M15 46.5V17.5h7.6l9.4 12.9 9.4-12.9H49v29h-7.4V30.4L32 46.6 22.4 30.4v16.1z" fill="#fff"/><circle cx="47" cy="18" r="3.4" fill="#7dd3fc" opacity=".9"/></svg>
+                    <img src="favicon.png" alt="mtydream 云盘">
                 </div>
                 <div>
                     <div class="card-title">欢迎回来</div>

@@ -17,7 +17,8 @@ body{min-height:100vh;background:radial-gradient(720px 400px at 12% -5%,rgba(110
 /* 顶栏 */
 header.nav{display:flex;justify-content:space-between;align-items:center;padding:22px 0}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none}
-.brand .logo{width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,#4f7cff,#6ec3ff);color:#fff;display:flex;align-items:center;justify-content:center;font-size:19px;font-weight:800;box-shadow:0 4px 12px rgba(79,124,255,.35)}
+.brand .logo{width:42px;height:42px;border-radius:12px;overflow:hidden;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(79,124,255,.35)}
+.brand .logo img{width:100%;height:100%;object-fit:cover;display:block}
 .brand h2{font-size:18px;color:#1e2a4a;letter-spacing:.5px}
 .nav-links{display:flex;gap:18px;align-items:center}
 .nav-links a{color:#55607a;text-decoration:none;font-size:14px}
@@ -125,7 +126,7 @@ footer a:hover{color:#4f7cff}
 
   <header class="nav">
     <a class="brand" href="index.html">
-      <div class="logo">M</div>
+      <div class="logo"><img src="favicon.png" alt="mtydream 云盘"></div>
       <h2>mtydream 云盘</h2>
     </a>
     <nav class="nav-links">

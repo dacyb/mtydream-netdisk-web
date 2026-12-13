@@ -12,7 +12,8 @@ body{min-height:100vh;background:linear-gradient(160deg,#eaf1ff 0%,#f6f8ff 45%,#
 /* 顶栏 */
 .topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;background:#fff;padding:14px 20px;border-radius:16px;box-shadow:0 4px 20px rgba(79,124,255,.08);border:1px solid #eef2ff}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none}
-.logo{width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,#4f7cff,#6ec3ff);color:#fff;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:800;box-shadow:0 4px 12px rgba(79,124,255,.35)}
+.logo{width:42px;height:42px;border-radius:12px;overflow:hidden;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(79,124,255,.35)}
+.logo img{width:100%;height:100%;object-fit:cover;display:block}
 .brand h2{font-size:20px;color:#1e2a4a;letter-spacing:.5px}
 .userinfo{font-size:14px;color:#555;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 
@@ -314,7 +315,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--pri);box-shadow:0 0 0
 
 <div class="topbar">
     <a class="brand" href="index.html" title="返回宣传首页">
-        <div class="logo">网</div>
+        <div class="logo"><img src="favicon.png" alt="mtydream 云盘"></div>
         <h2 id="siteTitle">mtydream共享云盘</h2>
         <span class="ver">V2.2.1</span>
     </a>
