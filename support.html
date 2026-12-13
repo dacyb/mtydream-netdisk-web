@@ -41,6 +41,23 @@ header.nav{display:flex;justify-content:space-between;align-items:center;padding
 .ticket{background:#fff;border:1px solid #eef2ff;border-radius:22px;padding:30px 28px;box-shadow:0 10px 30px rgba(79,124,255,.08);margin-bottom:26px}
 .ticket h3{font-size:19px;color:#1e2a4a;margin-bottom:6px}
 .ticket .sub{font-size:13px;color:#8b95ad;margin-bottom:20px}
+.ticket-head{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.st-tag{font-size:12px;font-weight:600;border-radius:8px;padding:3px 10px}
+.st-todo{color:#ff6b6b;background:#fff0f0}
+.st-done{color:#2fbf71;background:#eafaf1}
+.tk-meta{font-size:12px;color:#8b95ad;margin-bottom:8px}
+.tk-content{font-size:14px;color:#2b3a67;line-height:1.8;margin-bottom:12px}
+.tk-reply{padding:12px 14px;background:#eafaf1;border-radius:12px;color:#2b7a52;font-size:14px;line-height:1.8;margin:10px 0}
+.tk-hist{margin:10px 0}
+.tk-hist .hi{font-size:13px;color:#6b7a99;padding:8px 10px;background:#f5f8ff;border-radius:10px;margin-top:6px}
+.tk-hist .hi b{color:#4a5570}
+.tk-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.btn-ghost2{display:inline-flex;align-items:center;gap:6px;padding:9px 16px;border-radius:10px;background:#fff;border:1px solid #d4e0ff;color:#4f7cff;font-size:13px;font-weight:600;cursor:pointer}
+.btn-ghost2:hover{background:#f0f5ff}
+.lookup-row{display:flex;gap:10px;flex-wrap:wrap}
+.lookup-row input{flex:1;min-width:180px;padding:12px 14px;border:1px solid #dbe6ff;border-radius:12px;font-size:14px;outline:none;background:#fbfcff}
+.lookup-row .btn-ghost{display:inline-flex;align-items:center;padding:12px 20px;border-radius:12px;background:#fff;border:1px solid #d4e0ff;color:#4f7cff;font-size:14px;font-weight:600;cursor:pointer}
+.btn-ghost:hover{background:#f0f5ff}
 .field{margin-bottom:16px}
 .field label{display:block;font-size:13px;color:#4a5570;margin-bottom:8px;font-weight:600}
 .field input,.field textarea{width:100%;padding:12px 14px;border:1px solid #dbe6ff;border-radius:12px;font-size:14px;color:#2b3a67;background:#fbfcff;outline:none;transition:.2s;font-family:inherit}
@@ -113,9 +130,9 @@ footer a:hover{color:#4f7cff}
     </div>
   </section>
 
-  <section class="ticket">
+  <section class="ticket" id="submitPanel">
     <h3>提交问题留言</h3>
-    <div class="sub">填写你的联系方式和遇到的问题，提交后客服会尽快回复。</div>
+    <div class="sub">每个 IP 每天可提交 5 条，两条间隔至少 30 秒。提交后保存好工单编号，可随时查看回复、修改内容或继续提问。</div>
     <form id="ticketForm" onsubmit="return false">
       <div class="field">
         <label for="contact">联系方式（选填）</label>
@@ -133,6 +150,23 @@ footer a:hover{color:#4f7cff}
         <span class="msg-tip" id="tip"></span>
       </div>
     </form>
+  </section>
+
+  <section class="ticket" id="ticketPanel" style="display:none">
+    <div class="ticket-head">
+      <h3>我的工单</h3>
+      <span id="tkStatus" class="st-tag"></span>
+    </div>
+    <div id="tkBody"></div>
+  </section>
+
+  <section class="ticket" id="lookupPanel">
+    <h3>凭编号查询工单</h3>
+    <div class="sub">如果更换了浏览器，输入提交时保存的工单编号即可查看回复。</div>
+    <div class="lookup-row">
+      <input type="text" id="lookupKey" placeholder="工单编号，如 X8K2P9AQ" maxlength="10" style="text-transform:uppercase">
+      <button class="btn-ghost" onclick="lookupTicket()">查询</button>
+    </div>
   </section>
 
   <section class="faq">
@@ -162,6 +196,10 @@ footer a:hover{color:#4f7cff}
 
 <script src="captcha.js?v=20261212b"></script>
 <script>
+let current = null;
+
+function esc(s){ return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function fmtTime(ts){ return new Date((ts || 0) * 1000).toLocaleString(); }
 function setTip(msg, type){
     const t = document.getElementById('tip');
     t.innerText = msg;
@@ -175,6 +213,7 @@ async function copyText(text){
         prompt('复制以下内容：', text);
     }
 }
+
 async function submitMessage(capToken){
     const contact = document.getElementById('contact').value.trim();
     const content = document.getElementById('content').value.trim();
@@ -186,10 +225,12 @@ async function submitMessage(capToken){
         const r = await fetch('api_auth.php',{method:'POST',body:new URLSearchParams({act:'submit_message',contact,content,captcha:capToken})});
         const d = await r.json();
         if(d.code === 1){
-            setTip(d.msg, 'ok');
+            setTip(d.msg + '，工单编号 ' + d.key, 'ok');
+            localStorage.setItem('mt_ticket_key', d.key);
             document.getElementById('content').value = '';
             document.getElementById('contact').value = '';
             if(window.captchaReset) captchaReset();
+            loadTicket(d.key);
         }else{
             setTip(d.msg, 'err');
             if(window.captchaReset) captchaReset();
@@ -200,6 +241,87 @@ async function submitMessage(capToken){
     btn.disabled = false;
     btn.innerText = '📨 提交留言';
 }
+
+async function loadTicket(key){
+    const r = await fetch('api_auth.php',{method:'POST',body:new URLSearchParams({act:'my_message',key})});
+    const d = await r.json();
+    if(d.code !== 1){ setTip(d.msg, 'err'); return; }
+    current = d.data;
+    localStorage.setItem('mt_ticket_key', current.key);
+    renderTicket();
+}
+
+function renderTicket(){
+    const panel = document.getElementById('ticketPanel');
+    if(!current){ panel.style.display='none'; return; }
+    panel.style.display = '';
+    const st = document.getElementById('tkStatus');
+    const done = current.status === '已回复';
+    st.textContent = current.status;
+    st.className = 'st-tag ' + (done ? 'st-done' : 'st-todo');
+    const hist = (current.history || []).map(h =>
+        '<div class="hi"><b>追加提问</b> · ' + fmtTime(h.time) + '<br>' + esc(h.content) + '</div>').join('');
+    document.getElementById('tkBody').innerHTML =
+        '<div class="tk-meta">工单编号：<b>' + esc(current.key) + '</b> · 提交于 ' + fmtTime(current.time) + (current.contact ? ' · 联系方式：' + esc(current.contact) : '') + '</div>'
+        + '<div class="tk-content">' + esc(current.content) + '</div>'
+        + (current.reply ? '<div class="tk-reply"><b>客服回复：</b><br>' + esc(current.reply) + '</div>' : '<div class="tk-reply" style="background:#f5f8ff;color:#8b95ad">等待客服回复…</div>')
+        + (hist ? '<div class="tk-hist">' + hist + '</div>' : '')
+        + '<div class="tk-actions">'
+        + '<button class="btn-ghost2" onclick="enterEdit()">✏️ 修改工单</button>'
+        + '<button class="btn-ghost2" onclick="enterFollow()">💬 继续提问</button>'
+        + '</div>'
+        + '<div id="editBox" style="display:none;margin-top:14px"></div>'
+        + '<div id="followBox" style="display:none;margin-top:14px"></div>';
+}
+
+function enterEdit(){
+    document.getElementById('followBox').style.display = 'none';
+    const box = document.getElementById('editBox');
+    box.style.display = '';
+    box.innerHTML =
+        '<div class="field"><label>联系方式（选填）</label><input id="editContact" value="' + esc(current.contact) + '"></div>'
+        + '<div class="field"><label>问题描述</label><textarea id="editContent">' + esc(current.content) + '</textarea></div>'
+        + '<div class="tk-actions"><button class="btn-ghost2" onclick="saveEdit()">保存修改</button><button class="btn-ghost2" onclick="cancelEdit()">取消</button></div>';
+}
+function cancelEdit(){ document.getElementById('editBox').style.display = 'none'; }
+
+async function saveEdit(){
+    const contact = document.getElementById('editContact').value.trim();
+    const content = document.getElementById('editContent').value.trim();
+    if(!content){ setTip('请填写问题描述', 'err'); return; }
+    const r = await fetch('api_auth.php',{method:'POST',body:new URLSearchParams({act:'message_update',key:current.key,contact,content})});
+    const d = await r.json();
+    if(d.code === 1){ setTip(d.msg, 'ok'); loadTicket(current.key); } else setTip(d.msg, 'err');
+}
+
+function enterFollow(){
+    document.getElementById('editBox').style.display = 'none';
+    const box = document.getElementById('followBox');
+    box.style.display = '';
+    box.innerHTML =
+        '<div class="field"><label>补充提问</label><textarea id="followContent" placeholder="补充说明或继续追问，不超过 500 字"></textarea></div>'
+        + '<div class="tk-actions"><button class="btn-ghost2" onclick="sendFollow()">提交提问</button><button class="btn-ghost2" onclick="cancelFollow()">取消</button></div>';
+}
+function cancelFollow(){ document.getElementById('followBox').style.display = 'none'; }
+
+async function sendFollow(){
+    const content = document.getElementById('followContent').value.trim();
+    if(!content){ setTip('请输入补充提问', 'err'); return; }
+    const r = await fetch('api_auth.php',{method:'POST',body:new URLSearchParams({act:'message_follow',key:current.key,content})});
+    const d = await r.json();
+    if(d.code === 1){ setTip(d.msg, 'ok'); loadTicket(current.key); } else setTip(d.msg, 'err');
+}
+
+async function lookupTicket(){
+    const key = document.getElementById('lookupKey').value.trim().toUpperCase();
+    if(!key){ setTip('请输入工单编号', 'err'); return; }
+    await loadTicket(key);
+}
+
+window.addEventListener('DOMContentLoaded', () => {
+    const k = localStorage.getItem('mt_ticket_key');
+    if(k) loadTicket(k);
+});
 </script>
 </body>
 </html>
