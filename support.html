@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>客服与帮助 · mtydream 共享云盘</title>
+<meta name="description" content="联系 mtydream 共享云盘客服：提交问题留言，提供邮箱、QQ、微信联系方式与常见帮助。">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="shortcut icon" href="favicon.ico">
+<link rel="apple-touch-icon" href="favicon.png">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+body{min-height:100vh;background:radial-gradient(720px 400px at 12% -5%,rgba(110,195,255,.18),transparent 60%),radial-gradient(600px 380px at 92% 8%,rgba(79,124,255,.13),transparent 60%),linear-gradient(160deg,#eaf1ff 0%,#f6f8ff 45%,#eef4ff 100%);color:#333;overflow-x:hidden}
+.wrap{max-width:960px;margin:0 auto;padding:0 20px}
+
+/* 顶栏 */
+header.nav{display:flex;justify-content:space-between;align-items:center;padding:22px 0}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand .logo{width:42px;height:42px;border-radius:12px;overflow:hidden;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(79,124,255,.35)}
+.brand .logo img{width:100%;height:100%;object-fit:cover;display:block}
+.brand h2{font-size:18px;color:#1e2a4a;letter-spacing:.5px}
+.nav-back{color:#4f7cff;text-decoration:none;font-size:14px;font-weight:600;padding:8px 16px;border-radius:10px;background:#fff;border:1px solid #c9d8ff}
+.nav-back:hover{background:#f0f5ff}
+
+/* Hero */
+.hero{text-align:center;padding:36px 0 26px}
+.hero .tag{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid #e6edff;border-radius:30px;padding:7px 16px;font-size:13px;color:#4f7cff;margin-bottom:18px;box-shadow:0 2px 10px rgba(79,124,255,.08)}
+.hero h1{font-size:32px;color:#1e2a4a;letter-spacing:.5px;margin-bottom:12px}
+.hero p{color:#55607a;font-size:15px;line-height:1.8}
+
+/* 联系卡片 */
+.contact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:26px 0}
+.c-card{background:#fff;border:1px solid #eef2ff;border-radius:18px;padding:24px 22px;box-shadow:0 4px 20px rgba(79,124,255,.08);text-align:center}
+.c-card .ci{width:50px;height:50px;border-radius:14px;background:linear-gradient(135deg,#4f7cff,#6ec3ff);color:#fff;display:flex;align-items:center;justify-content:center;font-size:22px;margin:0 auto 14px;box-shadow:0 6px 16px rgba(79,124,255,.3)}
+.c-card h3{font-size:15px;color:#2b3a67;margin-bottom:6px}
+.c-card .val{font-size:14px;color:#4f7cff;font-weight:600;word-break:break-all;margin-bottom:12px}
+.c-card .copy{display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:10px;background:#f0f5ff;color:#4f7cff;font-size:13px;font-weight:600;border:1px solid #d4e0ff;cursor:pointer;transition:.2s}
+.c-card .copy:hover{background:#e4eeff}
+
+/* 留言表单 */
+.ticket{background:#fff;border:1px solid #eef2ff;border-radius:22px;padding:30px 28px;box-shadow:0 10px 30px rgba(79,124,255,.08);margin-bottom:26px}
+.ticket h3{font-size:19px;color:#1e2a4a;margin-bottom:6px}
+.ticket .sub{font-size:13px;color:#8b95ad;margin-bottom:20px}
+.field{margin-bottom:16px}
+.field label{display:block;font-size:13px;color:#4a5570;margin-bottom:8px;font-weight:600}
+.field input,.field textarea{width:100%;padding:12px 14px;border:1px solid #dbe6ff;border-radius:12px;font-size:14px;color:#2b3a67;background:#fbfcff;outline:none;transition:.2s;font-family:inherit}
+.field input:focus,.field textarea:focus{border-color:#4f7cff;background:#fff;box-shadow:0 0 0 3px rgba(79,124,255,.12)}
+.field textarea{min-height:120px;resize:vertical;line-height:1.7}
+.captcha-box{margin:6px 0 18px}
+.submit-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.btn-primary{display:inline-flex;align-items:center;gap:8px;padding:13px 30px;border:none;border-radius:50px;background:linear-gradient(135deg,#4f7cff,#6ec3ff);color:#fff;font-size:15px;font-weight:700;cursor:pointer;box-shadow:0 8px 22px rgba(79,124,255,.35);transition:.2s}
+.btn-primary:hover{transform:translateY(-2px)}
+.btn-primary:disabled{opacity:.6;cursor:not-allowed;transform:none}
+.msg-tip{font-size:13px;line-height:1.7}
+.msg-tip.ok{color:#2fbf71}
+.msg-tip.err{color:#ff5555}
+
+/* 常见问题 */
+.faq{max-width:760px;margin:0 auto 30px;display:grid;gap:14px}
+.faq details{background:#fff;border:1px solid #eef2ff;border-radius:16px;padding:0 22px;box-shadow:0 3px 14px rgba(79,124,255,.06)}
+.faq summary{cursor:pointer;font-size:15px;color:#2b3a67;font-weight:600;padding:18px 0;list-style:none;display:flex;justify-content:space-between;align-items:center}
+.faq summary::after{content:"+";color:#4f7cff;font-size:20px;font-weight:700}
+.faq details[open] summary::after{content:"−"}
+.faq details p{font-size:14px;color:#55607a;line-height:1.8;padding-bottom:18px}
+
+footer{padding:26px 0 34px;text-align:center;color:#8b95ad;font-size:13px;border-top:1px solid #e4e9f5}
+footer a{color:#8b95ad;text-decoration:none;margin:0 8px}
+footer a:hover{color:#4f7cff}
+.copy{margin-top:8px;font-size:11px;white-space:nowrap;opacity:.85}
+
+@media (max-width:760px){
+  .contact-grid{grid-template-columns:1fr}
+  .hero h1{font-size:26px}
+  .ticket{padding:24px 20px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="nav">
+    <a class="brand" href="index.html">
+      <div class="logo"><img src="favicon.png" alt="mtydream 云盘"></div>
+      <h2>mtydream 云盘</h2>
+    </a>
+    <a class="nav-back" href="index.html">← 返回首页</a>
+  </header>
+
+  <section class="hero">
+    <span class="tag">🎧 客服与帮助中心</span>
+    <h1>有问题，随时联系我们</h1>
+    <p>提交你的问题留言，客服会尽快通过你留下的联系方式回复；也可以直接通过下方邮箱、QQ、微信联系。</p>
+  </section>
+
+  <section class="contact-grid">
+    <div class="c-card">
+      <div class="ci">✉️</div>
+      <h3>客服邮箱</h3>
+      <div class="val" id="valMail">2440754208@qq.com</div>
+      <button class="copy" onclick="copyText('2440754208@qq.com')">复制邮箱</button>
+    </div>
+    <div class="c-card">
+      <div class="ci">🐧</div>
+      <h3>客服 QQ</h3>
+      <div class="val" id="valQQ">2440754208</div>
+      <button class="copy" onclick="copyText('2440754208')">复制 QQ</button>
+    </div>
+    <div class="c-card">
+      <div class="ci">💬</div>
+      <h3>客服微信</h3>
+      <div class="val" id="valWX">请先通过邮箱 / QQ 获取</div>
+      <button class="copy" onclick="copyText('请先通过邮箱 / QQ 获取')">复制提示</button>
+    </div>
+  </section>
+
+  <section class="ticket">
+    <h3>提交问题留言</h3>
+    <div class="sub">填写你的联系方式和遇到的问题，提交后客服会尽快回复。</div>
+    <form id="ticketForm" onsubmit="return false">
+      <div class="field">
+        <label for="contact">联系方式（选填）</label>
+        <input type="text" id="contact" placeholder="邮箱 / QQ / 微信，方便客服联系你">
+      </div>
+      <div class="field">
+        <label for="content">问题描述（必填）</label>
+        <textarea id="content" placeholder="请描述你遇到的问题、操作步骤或需要的帮助，不超过 500 字"></textarea>
+      </div>
+      <div class="captcha-box">
+        <div class="siyi-captcha" data-width="320"></div>
+      </div>
+      <div class="submit-row">
+        <button class="btn-primary" id="submitBtn" onclick="openCaptcha(submitMessage)">📨 提交留言</button>
+        <span class="msg-tip" id="tip"></span>
+      </div>
+    </form>
+  </section>
+
+  <section class="faq">
+    <details>
+      <summary>提交留言后多久能收到回复？</summary>
+      <p>客服会在工作时间尽快查看并回复，通常会通过你留下的联系方式（邮箱 / QQ / 微信）联系你，请留意消息。</p>
+    </details>
+    <details>
+      <summary>忘记密码或无法登录怎么办？</summary>
+      <p>可在登录页选择「找回账号」，通过绑定邮箱验证找回；也可以提交留言说明情况，客服协助处理。</p>
+    </details>
+    <details>
+      <summary>留言里需要提供哪些信息？</summary>
+      <p>建议写清遇到的问题、操作步骤、报错提示，以及方便联系到你的邮箱或 QQ，便于客服更快定位和回复。</p>
+    </details>
+  </section>
+
+  <footer>
+    <p>
+      <a href="about.html">关于我们</a>
+      <a href="useragreement.html">用户协议</a>
+      <a href="privacy.html">隐私协议</a>
+    </p>
+    <div class="copy">© 2026 mtydream网盘 · mtydream cloud 版权所有 · V2.2.1</div>
+  </footer>
+</div>
+
+<script src="captcha.js?v=20261212b"></script>
+<script>
+function setTip(msg, type){
+    const t = document.getElementById('tip');
+    t.innerText = msg;
+    t.className = 'msg-tip ' + (type || '');
+}
+async function copyText(text){
+    try{
+        await navigator.clipboard.writeText(text);
+        setTip('已复制：' + text, 'ok');
+    }catch(e){
+        prompt('复制以下内容：', text);
+    }
+}
+async function submitMessage(capToken){
+    const contact = document.getElementById('contact').value.trim();
+    const content = document.getElementById('content').value.trim();
+    const btn = document.getElementById('submitBtn');
+    if(!content){ setTip('请填写问题描述', 'err'); return; }
+    btn.disabled = true;
+    btn.innerText = '提交中…';
+    try{
+        const r = await fetch('api_auth.php',{method:'POST',body:new URLSearchParams({act:'submit_message',contact,content,captcha:capToken})});
+        const d = await r.json();
+        if(d.code === 1){
+            setTip(d.msg, 'ok');
+            document.getElementById('content').value = '';
+            document.getElementById('contact').value = '';
+            if(window.captchaReset) captchaReset();
+        }else{
+            setTip(d.msg, 'err');
+            if(window.captchaReset) captchaReset();
+        }
+    }catch(e){
+        setTip('网络异常，请重试', 'err');
+    }
+    btn.disabled = false;
+    btn.innerText = '📨 提交留言';
+}
+</script>
+</body>
+</html>
