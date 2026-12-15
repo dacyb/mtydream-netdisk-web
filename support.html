@@ -72,6 +72,21 @@ header.nav{display:flex;justify-content:space-between;align-items:center;padding
 .msg-tip.ok{color:#2fbf71}
 .msg-tip.err{color:#ff5555}
 
+/* 赞赏作者 */
+.reward{background:#fff;border:1px solid #eef2ff;border-radius:22px;padding:30px 28px;box-shadow:0 10px 30px rgba(79,124,255,.08);margin-bottom:26px;text-align:center}
+.reward h3{font-size:19px;color:#1e2a4a;margin-bottom:6px}
+.reward .sub{font-size:13px;color:#8b95ad;margin-bottom:18px}
+.reward .btn-primary{box-shadow:0 8px 22px rgba(240,178,72,.35)}
+
+/* 赞赏码弹窗 */
+.modal-mask{position:fixed;inset:0;background:rgba(20,28,48,.55);display:flex;align-items:center;justify-content:center;z-index:999;padding:24px;animation:fadeIn .2s}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.modal-card{background:#fff;border-radius:22px;padding:26px 24px;max-width:340px;width:100%;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.3);position:relative}
+.modal-card h3{font-size:17px;color:#1e2a4a;margin-bottom:6px}
+.modal-card p{font-size:13px;color:#8b95ad;margin-bottom:16px}
+.modal-card img{width:220px;height:220px;object-fit:contain;border-radius:14px;border:1px solid #eef2ff}
+.modal-close{position:absolute;top:12px;right:14px;width:32px;height:32px;border:none;border-radius:10px;background:#f0f5ff;color:#4f7cff;font-size:18px;cursor:pointer;line-height:1}
+
 /* 常见问题 */
 .faq{max-width:760px;margin:0 auto 30px;display:grid;gap:14px}
 .faq details{background:#fff;border:1px solid #eef2ff;border-radius:16px;padding:0 22px;box-shadow:0 3px 14px rgba(79,124,255,.06)}
@@ -128,6 +143,12 @@ footer a:hover{color:#4f7cff}
       <div class="val" id="valWX">Nov30Mty141130</div>
       <button class="copy" onclick="copyText('Nov30Mty141130')">复制微信</button>
     </div>
+  </section>
+
+  <section class="reward">
+    <h3>☕ 赞赏作者</h3>
+    <div class="sub">本站免费为大家提供存储与分享服务，如果觉得好用，欢迎扫码支持作者，你的鼓励是持续维护的动力。</div>
+    <button class="btn-primary" onclick="openReward()">查看赞赏码</button>
   </section>
 
   <section class="ticket" id="submitPanel">
@@ -192,6 +213,15 @@ footer a:hover{color:#4f7cff}
     </p>
     <div class="copy">© 2026 mtydream网盘 · mtydream cloud 版权所有 · V2.2.1</div>
   </footer>
+
+  <div class="modal-mask" id="rewardModal" style="display:none" onclick="if(event.target===this)closeReward()">
+    <div class="modal-card">
+      <button class="modal-close" onclick="closeReward()">×</button>
+      <h3>赞赏作者</h3>
+      <p>扫码即可支持，感谢你的鼓励 🙏</p>
+      <img src="reward.png" alt="赞赏码">
+    </div>
+  </div>
 </div>
 
 <script src="captcha.js?v=20261212b"></script>
@@ -213,6 +243,9 @@ async function copyText(text){
         prompt('复制以下内容：', text);
     }
 }
+function openReward(){ document.getElementById('rewardModal').style.display='flex'; }
+function closeReward(){ document.getElementById('rewardModal').style.display='none'; }
+document.addEventListener('keydown', e => { if(e.key==='Escape') closeReward(); });
 
 async function submitMessage(capToken){
     const contact = document.getElementById('contact').value.trim();
