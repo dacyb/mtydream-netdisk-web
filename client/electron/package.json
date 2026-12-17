@@ -1,0 +1,38 @@
+{
+  "name": "mtydream-client-electron",
+  "version": "2.2.2",
+  "private": true,
+  "description": "mtydream 共享云盘 Windows 客户端",
+  "main": "src/main.js",
+  "author": "mtydream",
+  "scripts": {
+    "start": "electron .",
+    "build:win": "electron-builder --win zip --x64"
+  },
+  "devDependencies": {
+    "electron": "31.7.7",
+    "electron-builder": "24.13.3"
+  },
+  "build": {
+    "appId": "cn.mtydream.client",
+    "productName": "mtydream共享云盘",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "src/**",
+      "app/**"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "zip",
+          "arch": ["x64"]
+        }
+      ],
+      "icon": "app/assets/favicon.ico",
+      "signAndEditExecutable": false
+    },
+    "compression": "normal"
+  }
+}

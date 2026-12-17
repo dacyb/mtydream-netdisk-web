@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>登录 · mtydream共享云盘</title>
+<style>
+:root{--pri:#4f7cff;--pri2:#6ec3ff;--ink:#1e2a4a;--ink2:#5a6c9e;--ink3:#8b95ad;--line:#e8eefb;--shadow:0 18px 50px rgba(79,124,255,.16)}
+*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased}
+body{min-height:100vh;background:radial-gradient(720px 430px at 12% -5%,rgba(110,195,255,.22),transparent 60%),radial-gradient(600px 380px at 92% 6%,rgba(79,124,255,.16),transparent 60%),radial-gradient(620px 420px at 50% 112%,rgba(140,170,255,.12),transparent 60%),linear-gradient(150deg,#eaf1ff 0%,#e9f3ff 45%,#f0f6ff 100%);background-attachment:fixed;display:flex;align-items:center;justify-content:center;padding:32px 16px}
+.wrap{width:100%;max-width:920px;display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center}
+@keyframes up{from{transform:translateY(16px);opacity:0}to{transform:translateY(0);opacity:1}}
+
+/* ===== 左侧品牌区 ===== */
+.brand{background:linear-gradient(155deg,#1d3a6e 0%,#2757c9 55%,#3b82ff 100%);border-radius:28px;padding:44px 38px;color:#fff;box-shadow:0 24px 60px rgba(39,87,201,.32);position:relative;overflow:hidden;animation:up .4s ease}
+.brand::before{content:"";position:absolute;right:-70px;top:-70px;width:220px;height:220px;border-radius:50%;background:rgba(255,255,255,.08)}
+.brand::after{content:"";position:absolute;left:-50px;bottom:-60px;width:180px;height:180px;border-radius:50%;background:rgba(125,211,252,.12)}
+.brand-logo{width:64px;height:64px;border-radius:19px;overflow:hidden;display:flex;align-items:center;justify-content:center;margin-bottom:24px;position:relative;z-index:1}
+.brand-logo img{width:100%;height:100%;object-fit:cover;display:block}
+.brand-name{font-size:27px;font-weight:800;letter-spacing:.5px;position:relative;z-index:1}
+.brand-slogan{margin-top:10px;font-size:15px;line-height:1.7;color:rgba(255,255,255,.85);position:relative;z-index:1}
+.points{list-style:none;margin-top:28px;display:flex;flex-direction:column;gap:15px;position:relative;z-index:1}
+.points li{display:flex;align-items:center;gap:12px;font-size:14.5px;color:rgba(255,255,255,.92)}
+.points .pt-ic{flex:0 0 34px;width:34px;height:34px;border-radius:11px;background:rgba(255,255,255,.15);display:flex;align-items:center;justify-content:center}
+.points .pt-ic svg{width:18px;height:18px}
+
+/* ===== 右侧表单卡片 ===== */
+.auth{display:flex;flex-direction:column;align-items:center}
+.card{background:rgba(255,255,255,.94);backdrop-filter:blur(10px);padding:34px 32px;border-radius:24px;box-shadow:var(--shadow);width:100%;max-width:420px;border:1px solid rgba(255,255,255,.9);animation:up .4s ease}
+.back-home{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:#4f7cff;text-decoration:none;margin-bottom:14px}
+.back-home:hover{text-decoration:underline}
+.card-head{display:flex;align-items:center;gap:14px;margin-bottom:24px}
+.mini-logo{flex:0 0 46px;width:46px;height:46px;border-radius:14px;overflow:hidden;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 18px rgba(79,124,255,.35)}
+.mini-logo img{width:100%;height:100%;object-fit:cover;display:block}
+.card-title{color:var(--ink);font-size:22px;font-weight:800;letter-spacing:.5px}
+.card-sub{margin-top:3px;font-size:13px;color:var(--ink3)}
+.field{position:relative;margin:13px 0}
+.field .ic{position:absolute;left:15px;top:50%;transform:translateY(-50%);width:18px;height:18px;color:#9aa8c7;pointer-events:none}
+.field .ic svg{width:18px;height:18px;display:block}
+.field input{width:100%;height:48px;padding:0 16px 0 44px;border:1px solid #dde4f0;border-radius:13px;font-size:15px;outline:none;background:#f7faff;transition:.2s}
+.field input:focus{border-color:var(--pri);background:#fff;box-shadow:0 0 0 4px rgba(79,124,255,.13)}
+.code-row{display:flex;gap:10px}
+.code-row .field{flex:1;margin:0}
+.code-row .field input{padding-left:44px}
+.code-btn{flex:0 0 auto;height:48px;padding:0 15px;border:1px solid var(--pri);border-radius:13px;background:#fff;color:var(--pri);font-size:14px;font-weight:600;cursor:pointer;white-space:nowrap;transition:.2s}
+.code-btn:hover{background:var(--pri);color:#fff}
+.code-btn:disabled{background:#eef1f7;color:#aab3c5;border-color:#e0e5ef;cursor:not-allowed}
+.btn{width:100%;height:50px;border:none;border-radius:13px;background:linear-gradient(135deg,#4f7cff,#6ec3ff);color:#fff;font-size:16px;font-weight:700;cursor:pointer;margin-top:16px;box-shadow:0 8px 20px rgba(79,124,255,.35);transition:.2s;letter-spacing:2px;position:relative;overflow:hidden}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(79,124,255,.45)}
+.btn:active{transform:translateY(0)}
+.btn.loading{background:linear-gradient(135deg,#2b4fc7,#3a78d8)!important;cursor:not-allowed;box-shadow:0 6px 16px rgba(43,79,199,.32);opacity:.95;letter-spacing:1px}
+.btn.loading::before{content:"";display:inline-block;width:14px;height:14px;margin-right:8px;vertical-align:-2px;border:2px solid rgba(255,255,255,.35);border-top-color:#fff;border-radius:50%;animation:btnSpin .8s linear infinite}
+@keyframes btnSpin{to{transform:rotate(360deg)}}
+.link{text-align:center;margin-top:20px;font-size:14px;color:var(--ink3)}
+.link a{color:var(--pri);text-decoration:none;font-weight:600}
+.link a:hover{text-decoration:underline}
+.hint{font-size:12px;color:#9aa3b8;margin:6px 2px 0;line-height:1.5}
+.err{color:#ff5555;font-size:13px;text-align:center;margin-top:12px;min-height:20px;font-weight:600}
+footer{margin-top:26px;padding:16px 0;text-align:center;color:#9aa3b8;font-size:13px;width:100%;max-width:420px}
+footer a{color:#9aa3b8;text-decoration:none;margin:0 8px}
+footer a:hover{color:var(--pri)}
+.copy{margin-top:8px;font-size:11px;white-space:nowrap;opacity:.85}.copy span{opacity:.55}
+.invite-entry{margin-top:18px;text-align:center;font-size:12.5px;color:#aab3c5;letter-spacing:.3px}
+.invite-entry b{color:var(--pri);cursor:pointer;font-weight:600;border-bottom:1px dashed rgba(79,124,255,.5);padding-bottom:1px}
+.invite-entry b:hover{color:#2b5fe0}
+.invite-panel{display:none;margin-top:14px;padding:16px;border-radius:16px;background:#f7f9ff;border:1px solid #e4ecff}
+.invite-panel.show{display:block}
+.invite-panel .tip{font-size:12px;color:#8b95ad;margin-bottom:10px;line-height:1.6}
+@media (max-width:880px){
+    .wrap{grid-template-columns:1fr;gap:0}
+    .brand{display:none}
+    .card{max-width:420px}
+}
+@media (max-width:420px){.card{padding:28px 22px;border-radius:20px}}
+</style>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="shortcut icon" href="favicon.svg">
+<link rel="apple-touch-icon" href="favicon.png">
+</head>
+<body>
+<div class="wrap">
+    <aside class="brand">
+        <div class="brand-logo">
+            <img src="favicon.png" alt="mtydream 云盘">
+        </div>
+        <h1 class="brand-name">mtydream 共享云盘</h1>
+        <p class="brand-slogan">安全、便捷的个人文件存储与分享平台，资料随身存取，链接一键共享。</p>
+        <ul class="points">
+            <li><span class="pt-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19a4.5 4.5 0 0 0 .4-8.98A6 6 0 0 0 6.2 9.5 4 4 0 0 0 7 17.5h10.5z"/></svg></span>云端存储，多端随时访问</li>
+            <li><span class="pt-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg></span>链接分享，提取码与时效可控</li>
+            <li><span class="pt-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span>账号加密，文件私密可靠</li>
+        </ul>
+    </aside>
+    <main class="auth">
+        <div class="card">
+            <a class="back-home" href="index.html">← 返回首页</a>
+            <div class="card-head">
+                <div class="mini-logo">
+                    <img src="favicon.png" alt="mtydream 云盘">
+                </div>
+                <div>
+                    <div class="card-title">欢迎回来</div>
+                    <div class="card-sub">登录你的 mtydream 共享云盘账号</div>
+                </div>
+            </div>
+            <div class="field">
+                <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-3.5 4.5-5 8-5s6.5 1.5 8 5"/></svg></span>
+                <input type="text" id="user" placeholder="用户名或邮箱" autocomplete="username">
+            </div>
+            <div class="field">
+                <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span>
+                <input type="password" id="pwd" placeholder="密码" autocomplete="current-password">
+            </div>
+            <div id="mailFields">
+                <div class="code-row">
+                    <div class="field">
+                        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span>
+                        <input type="text" id="code" placeholder="邮箱验证码" inputmode="numeric" maxlength="6">
+                    </div>
+                    <button class="code-btn" id="sendBtn">发送验证码</button>
+                </div>
+                <div class="hint">输入用户名或邮箱即可，验证码会发送到该账号绑定的邮箱</div>
+            </div>
+            <div id="deviceTypeBox"></div>
+            <div class="siyi-captcha" data-width="320"></div>
+            <div class="err" id="err"></div>
+            <button class="btn" id="loginBtn">登 录</button>
+            <div class="link">
+                还没有账号？<a href="register.html">免费注册</a>　|
+                <a href="forgot.html">找回账号</a>　|　<a href="about.html">关于我们</a>
+            </div>
+            <div class="invite-entry">有邀请码？<b onclick="toggleInvite()">点此用邀请码直接进入</b></div>
+            <div class="invite-panel" id="invitePanel">
+                <div class="tip">输入管理员发放的邀请码，可直接登入对应账号（无需密码）。登录后建议尽快设置自己的密码。</div>
+                <div class="field">
+                    <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="10" rx="2"/><path d="M7 11h.01M11 11h.01M15 11h.01"/></svg></span>
+                    <input type="text" id="inviteCode" placeholder="邀请码（10 位字母数字）" maxlength="14" style="text-transform:uppercase;letter-spacing:2px;text-align:center">
+                </div>
+                <button class="btn" id="inviteBtn" style="background:#141b2d">进 入</button>
+            </div>
+        </div>
+        <footer>
+            <p>
+                <a href="about.html">关于我们</a>
+                <a href="useragreement.html">用户协议</a>
+                <a href="privacy.html">隐私协议</a>
+            </p>
+            <div class="copy">© 2026 mtydream网盘 · mtydream cloud 版权所有 <span>· V2.2.1</span></div>
+        </footer>
+    </main>
+</div>
+<script src="captcha.js?v=20261212b"></script>
+<script>
+let mailOn = true;
+function setBtnLoading(btn, on, text){
+    if(!btn) return;
+    if(on){
+        if(btn.dataset.label === undefined) btn.dataset.label = btn.innerText;
+        btn.disabled = true; btn.classList.add('loading'); btn.innerText = text || "处理中…";
+    }else{
+        btn.disabled = false; btn.classList.remove('loading');
+        if(btn.dataset.label !== undefined) btn.innerText = btn.dataset.label;
+    }
+}
+(async () => {
+    try {
+        const r = await fetch("api_auth.php",{method:"POST",body:new URLSearchParams({act:"mail_status"}),cache:'no-store'});
+        const d = await r.json();
+        mailOn = !!(d.scenes && d.scenes.login);
+        if(!mailOn){
+            document.getElementById("mailFields").style.display = "none";
+        }
+    } catch(e){}
+})();
+function toggleInvite(){
+    const p = document.getElementById("invitePanel");
+    p.classList.toggle("show");
+    if(p.classList.contains("show")){ setTimeout(()=>document.getElementById("inviteCode").focus(),100); }
+}
+document.getElementById("inviteBtn").onclick = async function(){
+    const code = document.getElementById("inviteCode").value.trim().toUpperCase();
+    const err = document.getElementById("err");
+    if(!code){ err.style.color="#ff5555"; err.innerText="请先输入邀请码"; return; }
+    const btn = this; setBtnLoading(btn, true);
+    try{
+        const r = await fetch("api_auth.php",{method:"POST",body:new URLSearchParams({act:"invite_login",invite:code}),cache:'no-store'});
+        const d = await r.json();
+        if(d.code===1){
+            try{
+                sessionStorage.setItem("inviteLogin","1");
+                sessionStorage.setItem("inviteTips",(d.tips||[]).join("|"));
+            }catch(e){}
+            location.href = "home.html";
+        }else{
+            err.style.color="#ff5555"; err.innerText = d.msg || "邀请码无效";
+            setBtnLoading(btn, false);
+        }
+    }catch(e){
+        err.style.color="#ff5555"; err.innerText="网络异常，请重试";
+        setBtnLoading(btn, false);
+    }
+};
+document.getElementById("inviteCode").addEventListener("keydown",e=>{ if(e.key==="Enter"){ e.stopPropagation(); document.getElementById("inviteBtn").click(); }});
+document.getElementById("loginBtn").onclick = ()=> openCaptcha(login);
+document.getElementById("sendBtn").onclick = ()=> openCaptcha(sendCode);
+document.addEventListener("keydown",e=>{ if(e.key==='Enter') openCaptcha(login); });
+let cds = 0;
+function showErr(msg){
+    const err = document.getElementById('err');
+    err.style.color = "#ff5555"; err.innerText = msg;
+    try{ err.scrollIntoView({block:'center', behavior:'smooth'}); }catch(e){}
+}
+async function sendCode(capToken){
+    const u = document.getElementById("user").value.trim();
+    const err = document.getElementById("err");
+    if(!u){ showErr("请先输入用户名或邮箱"); return; }
+    const btn = document.getElementById("sendBtn");
+    btn.disabled = true;
+    btn.innerText = "发送中...";
+    try{
+        const r = await fetch("api_auth.php",{method:"POST",body:new URLSearchParams({act:"send_code",email:u,type:"login",captcha:capToken})});
+        const d = await r.json();
+        if(d.code===1){
+            err.style.color = "#2ecc71"; err.innerText = d.msg;
+            cds = 60;
+            const timer = setInterval(()=>{
+                cds--; btn.innerText = cds + "s 后重发";
+                if(cds<=0){ clearInterval(timer); btn.innerText = "发送验证码"; btn.disabled = false; }
+            },1000);
+        }else{
+            showErr(d.msg); btn.disabled = false; btn.innerText = "发送验证码";
+            if(window.captchaReset) captchaReset();
+        }
+    }catch(err){
+        showErr("网络异常，请重试"); btn.disabled = false; btn.innerText = "发送验证码";
+    }
+}
+async function login(capToken){
+    const u = document.getElementById("user").value.trim();
+    const p = document.getElementById("pwd").value;
+    const c = document.getElementById("code").value.trim();
+    const btn = document.getElementById("loginBtn");
+    if(!u || !p){ showErr("请输入账号和密码"); return; }
+    setBtnLoading(btn, true, "处理中…");
+    const err = document.getElementById("err");
+    try{
+        const r = await fetch("api_auth.php",{method:"POST",body:new URLSearchParams({act:"login",user:u,pwd:p,code:c,captcha:capToken})});
+        const d = await r.json();
+        if(d.code===1){ location.href="home.html"; }
+        else{ showErr(d.msg); setBtnLoading(btn, false); if(window.captchaReset) captchaReset(); }
+    }catch(err){
+        showErr("网络异常，请重试"); setBtnLoading(btn, false);
+    }
+}
+</script>
+
+<script src="js/config.js"></script>
+<script src="js/prefs.js"></script>
+<script src="js/bridge.js"></script>
+<script src="js/client-boot.js"></script>
+</body>
+</html>

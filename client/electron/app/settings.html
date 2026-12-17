@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>设置 · mtydream 共享云盘</title>
+<link rel="icon" href="favicon.ico">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+body{min-height:100vh;background:radial-gradient(720px 400px at 12% -5%,rgba(110,195,255,.18),transparent 60%),linear-gradient(160deg,#eaf1ff 0%,#f6f8ff 45%,#eef4ff 100%);color:#333}
+.wrap{max-width:680px;margin:0 auto;padding:24px 20px}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}
+.top h2{font-size:20px;color:#1e2a4a}
+.back{color:#4f7cff;text-decoration:none;font-size:14px;font-weight:600;padding:8px 14px;border-radius:10px;background:#fff;border:1px solid #c9d8ff}
+.card{background:#fff;border:1px solid #eef2ff;border-radius:18px;padding:22px;box-shadow:0 4px 20px rgba(79,124,255,.08);margin-bottom:16px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.row .txt b{display:block;color:#1e2a4a;font-size:15px;margin-bottom:4px}
+.row .txt span{font-size:13px;color:#8b95ad}
+.switch{position:relative;width:48px;height:28px;flex:none}
+.switch input{display:none}
+.switch .track{position:absolute;inset:0;background:#dbe2ef;border-radius:28px;transition:.2s;cursor:pointer}
+.switch .track::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;background:#fff;border-radius:50%;transition:.2s;box-shadow:0 2px 6px rgba(0,0,0,.2)}
+.switch input:checked + .track{background:#4f7cff}
+.switch input:checked + .track::after{left:23px}
+select{padding:10px 12px;border:1px solid #dbe6ff;border-radius:12px;font-size:14px;color:#2b3a67;background:#fbfcff;outline:none}
+.btn{padding:10px 18px;border:none;border-radius:12px;background:linear-gradient(135deg,#4f7cff,#6ec3ff);color:#fff;font-size:14px;font-weight:600;cursor:pointer}
+.btn.ghost{background:#fff;border:1px solid #d4e0ff;color:#4f7cff}
+.muted{font-size:12px;color:#8b95ad;margin-top:8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <h2>设置</h2>
+    <a class="back" href="home.html">← 返回网盘</a>
+  </div>
+
+  <div class="card">
+    <div class="row">
+      <div class="txt"><b>启动时显示宣传页</b><span>关闭后打开客户端直接进入网盘</span></div>
+      <label class="switch"><input type="checkbox" id="setLanding"><span class="track"></span></label>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="row">
+      <div class="txt"><b>登录设备类型</b><span>公共设备关闭软件后自动退出登录</span></div>
+      <select id="setDeviceType">
+        <option value="private">私人设备（保持登录）</option>
+        <option value="public">公共设备（关闭即退出）</option>
+      </select>
+    </div>
+    <div class="muted">切换为私人设备需要重新登录确认；切换为公共设备后，本次使用结束将自动退出。</div>
+  </div>
+
+  <div class="card">
+    <div class="row">
+      <div class="txt"><b>文件夹自动同步</b><span>仅访问你选择的本地文件夹，定时增量上传</span></div>
+      <label class="switch"><input type="checkbox" id="setSync"><span class="track"></span></label>
+    </div>
+    <div class="row" style="margin-top:12px">
+      <span class="muted" id="syncState">尚未同步</span>
+      <button class="btn ghost" id="syncNow">立即同步</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="row">
+      <div class="txt"><b>完成通知</b><span>同步、下载完成后弹出提醒</span></div>
+      <label class="switch"><input type="checkbox" id="setNotify"><span class="track"></span></label>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="row">
+      <div class="txt"><b>退出登录</b><span>作废当前会话并清理本地登录态</span></div>
+      <button class="btn ghost" id="logoutBtn">退出登录</button>
+    </div>
+  </div>
+
+  <div class="muted" style="text-align:center">mtydream 共享云盘 · <span id="ver"></span></div>
+</div>
+
+<script src="js/config.js"></script>
+<script src="js/prefs.js"></script>
+<script src="js/bridge.js"></script>
+<script>
+const prefs = Prefs.get();
+$('setLanding').checked = !prefs.skipLanding;
+$('setDeviceType').value = prefs.deviceType;
+$('setSync').checked = prefs.syncEnabled;
+$('setNotify').checked = prefs.notifyEnabled;
+$('syncState').textContent = prefs.lastSyncAt ? '上次：' + new Date(prefs.lastSyncAt).toLocaleString() : '尚未同步';
+$('ver').textContent = APP_CONFIG.version;
+
+function $(id){ return document.getElementById(id); }
+
+$('setLanding').onchange = function(){
+  const p = Prefs.get(); p.skipLanding = !this.checked; Prefs.save(p);
+};
+
+$('setNotify').onchange = async function(){
+  const p = Prefs.get();
+  if (this.checked) {
+    const s = await Bridge.requestNotify();
+    if (s !== 'granted') { alert('通知权限未开启：' + s); this.checked = false; return; }
+  }
+  p.notifyEnabled = this.checked; Prefs.save(p);
+};
+
+$('setSync').onchange = async function(){
+  const p = Prefs.get();
+  if (this.checked) {
+    const folder = await Bridge.pickFolder();
+    if (!folder) { this.checked = false; return; }
+    p.syncEnabled = true; p.syncFolder = folder;
+  } else {
+    p.syncEnabled = false;
+  }
+  Prefs.save(p);
+};
+
+$('syncNow').onclick = async function(){
+  const p = Prefs.get();
+  if (!p.syncFolder) { alert('请先开启文件夹同步并选择目录'); return; }
+  let remote = [];
+  try {
+    const r = await fetch('api_file.php', { method:'POST', body:new URLSearchParams({ act:'list' }) });
+    const d = await r.json();
+    remote = d.files || [];
+  } catch(e){}
+  const res = await Bridge.syncFolder(p.syncFolder, remote);
+  p.lastSyncAt = new Date().toISOString(); Prefs.save(p);
+  $('syncState').textContent = '上次：' + new Date(p.lastSyncAt).toLocaleString();
+  alert(`同步完成：新增 ${res.added||0}，更新 ${res.updated||0}，失败 ${res.failed||0}`);
+};
+
+$('setDeviceType').onchange = async function(){
+  const p = Prefs.get();
+  const old = p.deviceType, next = this.value;
+  if (old === 'private' && next === 'public') {
+    if (!confirm('切换为公共设备后，本次使用结束将自动退出，确定吗？')) { this.value = old; return; }
+    p.deviceType = next; Prefs.save(p);
+  } else if (old === 'public' && next === 'private') {
+    alert('切换为私人设备需要重新登录确认。');
+    await Bridge.clearLocalSession();
+    location.replace('login.html');
+  }
+};
+
+$('logoutBtn').onclick = async function(){
+  if (!confirm('确定退出登录？')) return;
+  try { await fetch('api_auth.php', { method:'POST', body:new URLSearchParams({ act:'logout' }) }); } catch(e){}
+  await Bridge.clearLocalSession();
+  location.replace('login.html');
+};
+</script>
+</body>
+</html>

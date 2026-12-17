@@ -1,6 +1,10 @@
 # mtydream 共享云盘 · 前端页面
 
-轻量化自建网盘的纯前端静态页面（HTML/CSS/原生 JS），版本 **V2.2.0**。
+轻量化自建网盘的纯前端静态页面（HTML/CSS/原生 JS），版本 **V2.2.2**。
+
+## 客户端
+
+桌面端壳工程见 [`client/`](./client/)，Android APK 与 Windows 便携包在 **Releases** 页面下载。
 
 ## 包含页面
 
